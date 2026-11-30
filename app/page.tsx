@@ -19,36 +19,43 @@ export default function Page() {
 
   return (
     <div className="relative flex min-h-screen overflow-x-clip bg-[#030108]">
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#07051a] via-[#030108] to-[#0a061e]" />
-        <div className="absolute -left-[20%] -top-[10%] h-[800px] w-[800px] rounded-full bg-purple-700/30 blur-[150px]" />
-        <div className="absolute -bottom-[10%] -right-[10%] h-[800px] w-[800px] rounded-full bg-blue-700/30 blur-[150px]" />
-        <div className="absolute left-1/2 top-1/3 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-[150px]" />
-      </div>
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: [
+            'radial-gradient(520px circle at 12% 14%, rgba(126, 34, 206, 0.28), rgba(126, 34, 206, 0.08) 45%, transparent 72%)',
+            'radial-gradient(520px circle at 88% 86%, rgba(29, 78, 216, 0.28), rgba(29, 78, 216, 0.08) 45%, transparent 72%)',
+            'radial-gradient(400px circle at 50% 42%, rgba(79, 70, 229, 0.18), rgba(79, 70, 229, 0.05) 45%, transparent 72%)',
+            'linear-gradient(to bottom right, #07051a, #030108, #0a061e)',
+          ].join(', '),
+        }}
+      />
 
-      <aside className="fixed inset-y-0 start-0 z-40 hidden w-72 border-e border-purple-500/20 bg-[#0a0518]/80 shadow-[8px_0_30px_rgba(139,92,246,0.07)] rtl:shadow-[-8px_0_30px_rgba(139,92,246,0.07)] backdrop-blur-3xl md:block">
+      <aside className="fixed inset-y-0 start-0 z-40 hidden w-72 border-e border-purple-500/20 bg-[#0a0518]/92 shadow-[8px_0_30px_rgba(139,92,246,0.07)] rtl:shadow-[-8px_0_30px_rgba(139,92,246,0.07)] md:block">
         <Sidebar active={active} onSelect={setActive} onCloseMobile={() => setMobileOpen(false)} />
       </aside>
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#030108]/80 backdrop-blur-md md:hidden"
+          className="fixed inset-0 z-40 bg-[#030108]/85 md:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
       )}
 
       <aside
+        aria-hidden={!mobileOpen}
         className={cn(
-          'fixed inset-y-0 start-0 z-50 w-72 border-e border-purple-500/20 bg-[#0a0518]/95 shadow-[8px_0_30px_rgba(139,92,246,0.1)] rtl:shadow-[-8px_0_30px_rgba(139,92,246,0.1)] backdrop-blur-3xl transition-transform duration-300 md:hidden',
-          mobileOpen ? 'translate-x-0' : 'ltr:-translate-x-full rtl:translate-x-full'
+          'fixed inset-y-0 start-0 z-50 w-72 border-e border-purple-500/20 bg-[#0a0518]/95 shadow-[8px_0_30px_rgba(139,92,246,0.1)] rtl:shadow-[-8px_0_30px_rgba(139,92,246,0.1)] transition-[transform,visibility] duration-300 md:hidden',
+          mobileOpen ? 'translate-x-0 visible' : 'ltr:-translate-x-full rtl:translate-x-full invisible pointer-events-none'
         )}
       >
         <Sidebar active={active} onSelect={setActive} onCloseMobile={() => setMobileOpen(false)} />
       </aside>
 
       <div className="relative z-10 flex min-w-0 flex-1 flex-col md:ps-72">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-purple-500/20 bg-[#0a0518]/80 px-4 py-3 backdrop-blur-3xl md:hidden">
+        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-purple-500/20 bg-[#0a0518]/95 px-4 py-3 md:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}

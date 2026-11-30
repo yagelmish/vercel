@@ -232,7 +232,7 @@ export function ProjectDetail({ projectId, onBack }: { projectId: string; onBack
         {/* Key Features Sidebar */}
         {featuresBlock && featuresBlock.type === 'features' && (
           <div className="min-w-0 space-y-6 lg:ps-6">
-            <div className="sticky top-24 rounded-2xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
+            <div className="lg:sticky lg:top-24 rounded-2xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <h4 className="mb-6 font-semibold text-white ltr:tracking-wide rtl:tracking-normal uppercase text-sm">
                 {t(featuresBlock.title || siteContent.projectDetail.defaultFeaturesTitle)}
               </h4>

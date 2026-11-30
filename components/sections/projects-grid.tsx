@@ -47,7 +47,7 @@ export function ProjectsGrid({ onSelectProject }: { onSelectProject: (id: Sectio
                 {/* Grid texture overlay */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 opacity-40 mix-blend-overlay"
+                  className="absolute inset-0 opacity-30"
                   style={{
                     backgroundImage:
                       'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
@@ -58,17 +58,21 @@ export function ProjectsGrid({ onSelectProject }: { onSelectProject: (id: Sectio
                 {/* Cyan radial glow */}
                 <div
                   aria-hidden="true"
-                  className="absolute -start-8 -top-10 size-40 rounded-full bg-[#00f0ff]/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
+                  className="absolute -start-14 -top-16 size-56 pointer-events-none transition-opacity duration-500 group-hover:opacity-90"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(0, 240, 255, 0.22) 0%, rgba(0, 240, 255, 0.06) 45%, transparent 72%)',
+                  }}
                 />
 
                 {/* Icon and technical glyph */}
                 <div className="relative z-10 flex h-full flex-col items-center justify-center gap-3">
-                  <div className="flex size-14 items-center justify-center rounded-xl border border-[#00f0ff]/30 bg-[#0b0b0f]/80 text-[#00f0ff] backdrop-blur-sm shadow-[0_0_20px_rgba(0,240,255,0.15)] transition-transform duration-500 group-hover:scale-110">
+                  <div className="flex size-14 items-center justify-center rounded-xl border border-[#00f0ff]/30 bg-[#0b0b0f]/90 text-[#00f0ff] shadow-[0_0_20px_rgba(0,240,255,0.15)] transition-transform duration-500 group-hover:scale-110">
                     <Icon className="size-7" />
                   </div>
                   <span
                     dir="ltr"
-                    className="max-w-full px-3 text-center font-mono text-[11px] tracking-[0.16em] sm:tracking-[0.3em] text-slate-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+                    className="max-w-full px-3 text-center font-mono text-[11px] tracking-[0.16em] sm:tracking-[0.3em] text-slate-300 [text-shadow:0_2px_4px_rgba(0,0,0,0.8)]"
                   >
                     {project.glyph}
                   </span>

@@ -35,7 +35,7 @@ export function OverviewSection() {
         {siteContent.overview.highlights.map((item) => (
           <div
             key={getStableTextKey(item.label)}
-            className="min-w-0 rounded-xl border border-border bg-card/40 p-5 backdrop-blur-sm"
+            className="min-w-0 rounded-xl border border-border bg-card/60 p-5"
           >
             <p className="font-mono text-xs ltr:tracking-widest rtl:tracking-normal text-muted-foreground">
               {t(item.label).toUpperCase()}
