@@ -10,14 +10,15 @@ export function OverviewSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="relative mx-auto max-w-3xl">
+    <section className="relative mx-auto max-w-3xl pb-24 sm:pb-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-4 -top-6 bottom-0 sm:-inset-x-10 sm:-top-10 overflow-hidden select-none"
+        className="pointer-events-none fixed bottom-0 start-0 end-0 md:start-72 z-0 h-[42vh] sm:h-[48vh] md:h-[50vh] overflow-hidden select-none"
         style={{
-          maskImage: 'radial-gradient(ellipse 92% 85% at 50% 38%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)',
+          maskImage:
+            'linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 30%, rgba(0, 0, 0, 0.25) 68%, rgba(0, 0, 0, 0) 100%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 92% 85% at 50% 38%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)',
+            'linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 30%, rgba(0, 0, 0, 0.25) 68%, rgba(0, 0, 0, 0) 100%)',
         }}
       >
         <img
@@ -26,13 +27,13 @@ export function OverviewSection() {
           onError={(e) => {
             e.currentTarget.style.display = 'none'
           }}
-          className="h-full w-full object-cover object-center opacity-[0.18]"
+          className="h-full w-full object-cover object-center opacity-55 md:opacity-60"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(3, 1, 8, 0.25) 0%, rgba(3, 1, 8, 0.45) 55%, rgba(3, 1, 8, 0.85) 100%)',
+              'linear-gradient(to top, rgba(3, 1, 8, 0.15) 0%, rgba(3, 1, 8, 0.5) 55%, rgba(3, 1, 8, 0.95) 100%)',
           }}
         />
       </div>
@@ -49,7 +50,7 @@ export function OverviewSection() {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-[#0a0814]/75 px-4 py-2 text-sm text-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-[#0a0814]/82 px-4 py-2 text-sm text-foreground">
             <MapPin className="size-4 text-primary" />
             {t(siteContent.overview.location)}
           </span>
@@ -63,7 +64,7 @@ export function OverviewSection() {
           {siteContent.overview.highlights.map((item) => (
             <div
               key={getStableTextKey(item.label)}
-              className="min-w-0 rounded-xl border border-border bg-[#0a0814]/75 p-5"
+              className="min-w-0 rounded-xl border border-border bg-[#0a0814]/82 p-5"
             >
               <p className="font-mono text-xs ltr:tracking-widest rtl:tracking-normal text-muted-foreground">
                 {t(item.label).toUpperCase()}
