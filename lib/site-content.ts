@@ -111,8 +111,8 @@ export const siteContent = {
       he: 'סטודנט לתואר ראשון (B.Sc.) בהנדסת חשמל ואלקטרוניקה',
     },
     bio: {
-      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University, focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32), energy harvesting, and sensor integration. I am currently seeking a student engineering position (available 2–3 days a week) to contribute my practical skills within a dynamic R&D team.',
-      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל, המתridged בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסה (זמינות של 2–3 ימים בשבוע) כדי לתרום מכישוריי במסגרת צוות מו״פ דינמי.',
+      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University, focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32, Raspberry Pi), energy harvesting, and sensor integration. I am currently seeking a student engineering position (available 2–3 days a week) to contribute my practical skills within a dynamic R&D team.',
+      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל, המתמקד בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסה (זמינות של 2–3 ימים בשבוע) כדי לתרום מכישוריי במסגרת צוות מו״פ דינמי.',
     },
     location: {
       en: 'Israel',
@@ -127,12 +127,12 @@ export const siteContent = {
         label: { en: 'Focus', he: 'תחום התמקדות' },
         value: {
           en: 'Hardware, Microcontrollers & PCB Design',
-          he: 'חומרה, מיקרו-בקרים ועריכת מעגלים מודפסים',
+          he: 'חומרה, מיקרו-בקרים ותכנון מעגלים מודפסים',
         },
       },
       {
         label: { en: 'Skills', he: 'כישורים' },
-        value: 'C · C++ · EasyEDA · uC · Prototyping',
+        value: 'C · C++ · Python · EasyEDA · uC · Prototyping',
       },
       {
         label: { en: 'Hardware', he: 'חומרה' },
@@ -228,13 +228,14 @@ export const siteContent = {
       he: 'כישורי ליבה',
     },
     skills: [
-      { en: 'PCB Design', he: 'עריכת מעגלים מודפסים' },
+      { en: 'PCB Design', he: 'תכנון מעגלים מודפסים' },
       'EasyEDA',
-      { en: 'MicroControllers', he: 'מיקרו-בקרים' },
+      { en: 'Microcontrollers', he: 'מיקרו-בקרים' },
       'ESP32',
       'Arduino',
       'Raspberry Pi',
       'C / C++',
+      'Python',
       'IoT',
       { en: 'Energy Harvesting', he: 'קצירת אנרגיה' },
       { en: 'Sensor Integration', he: 'שילוב חיישנים' },

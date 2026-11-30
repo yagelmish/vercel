@@ -85,11 +85,11 @@ export function ProjectDetail({ projectId, onBack }: { projectId: string; onBack
                 {t(block.title)}
               </h3>
             )}
-            <div className="w-fit max-w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0f] shadow-[0_0_25px_rgba(0,240,255,0.04)]">
+            <div className="w-full sm:w-fit max-w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0f] shadow-[0_0_25px_rgba(0,240,255,0.04)]">
               <img
                 src={getMediaUrl(block.url)}
                 alt={block.alt ? t(block.alt) : block.title ? t(block.title) : title}
-                className="block max-h-[260px] sm:max-h-[320px] w-auto max-w-full object-contain"
+                className="block w-full h-auto sm:w-auto sm:max-w-full sm:max-h-[420px] lg:max-h-[460px] object-contain"
               />
             </div>
           </section>
