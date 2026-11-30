@@ -1,9 +1,9 @@
 'use client'
 
 import { MapPin, Circle } from 'lucide-react'
+import { BottomBackdrop } from '@/components/bottom-backdrop'
 import { useLanguage } from '@/components/language-provider'
 import { getStableTextKey } from '@/lib/i18n'
-import { getMediaUrl } from '@/lib/media'
 import { siteContent } from '@/lib/site-content'
 
 export function OverviewSection() {
@@ -11,32 +11,7 @@ export function OverviewSection() {
 
   return (
     <section className="relative mx-auto max-w-3xl pb-24 sm:pb-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed bottom-0 start-0 end-0 md:start-72 z-0 h-[42vh] sm:h-[48vh] md:h-[50vh] overflow-hidden select-none"
-        style={{
-          maskImage:
-            'linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 30%, rgba(0, 0, 0, 0.25) 68%, rgba(0, 0, 0, 0) 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 30%, rgba(0, 0, 0, 0.25) 68%, rgba(0, 0, 0, 0) 100%)',
-        }}
-      >
-        <img
-          src={getMediaUrl(siteContent.overview.backgroundImage)}
-          alt=""
-          onError={(e) => {
-            e.currentTarget.style.display = 'none'
-          }}
-          className="h-full w-full object-cover object-center opacity-55 md:opacity-60"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(3, 1, 8, 0.15) 0%, rgba(3, 1, 8, 0.5) 55%, rgba(3, 1, 8, 0.95) 100%)',
-          }}
-        />
-      </div>
+      <BottomBackdrop src={siteContent.overview.backgroundImage} />
 
       <div className="relative z-10">
         <p className="font-mono text-sm ltr:tracking-widest rtl:tracking-normal text-accent">

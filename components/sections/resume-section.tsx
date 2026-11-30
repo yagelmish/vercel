@@ -1,6 +1,7 @@
 'use client'
 
 import { Mail, Code2, Briefcase, Download, MapPin, type LucideIcon } from 'lucide-react'
+import { BottomBackdrop } from '@/components/bottom-backdrop'
 import { useLanguage } from '@/components/language-provider'
 import { getStableTextKey } from '@/lib/i18n'
 import { siteContent, type ContactIconKey } from '@/lib/site-content'
@@ -16,54 +17,58 @@ export function ResumeSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="mx-auto max-w-3xl">
-      <p className="font-mono text-sm ltr:tracking-widest rtl:tracking-normal text-accent">
-        {t(siteContent.resume.eyebrow)}
-      </p>
-      <h1 className="mt-4 text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-        {t(siteContent.resume.heading)}
-      </h1>
-      <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-        {t(siteContent.resume.bio)}
-      </p>
+    <section className="relative mx-auto max-w-3xl pb-24 sm:pb-28">
+      <BottomBackdrop src={siteContent.overview.backgroundImage} />
 
-      <div className="mt-10 grid gap-3 sm:grid-cols-2">
-        {siteContent.resume.contactItems.map((item) => (
-          <ContactRow
-            key={item.id}
-            icon={contactIcons[item.iconKey]}
-            label={t(item.label)}
-            value={t(item.value)}
-            href={item.href}
-            ltrValue={item.ltrValue}
-          />
-        ))}
-      </div>
-
-      <div className="mt-10">
-        <p className="font-mono text-xs ltr:tracking-widest rtl:tracking-normal text-muted-foreground">
-          {t(siteContent.resume.coreSkillsLabel)}
+      <div className="relative z-10">
+        <p className="font-mono text-sm ltr:tracking-widest rtl:tracking-normal text-accent">
+          {t(siteContent.resume.eyebrow)}
         </p>
-        <div className="mt-3 flex flex-wrap gap-2.5">
-          {siteContent.resume.skills.map((skill) => (
-            <span
-              key={getStableTextKey(skill)}
-              className="rounded-md border border-border bg-card/40 px-3 py-1.5 text-sm text-foreground"
-            >
-              {t(skill)}
-            </span>
+        <h1 className="mt-4 text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+          {t(siteContent.resume.heading)}
+        </h1>
+        <p className="mt-6 text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
+          {t(siteContent.resume.bio)}
+        </p>
+
+        <div className="mt-10 grid gap-3 sm:grid-cols-2">
+          {siteContent.resume.contactItems.map((item) => (
+            <ContactRow
+              key={item.id}
+              icon={contactIcons[item.iconKey]}
+              label={t(item.label)}
+              value={t(item.value)}
+              href={item.href}
+              ltrValue={item.ltrValue}
+            />
           ))}
         </div>
-      </div>
 
-      <a
-        href={t(siteContent.resume.resumeUrl)}
-        download={t(siteContent.resume.resumeFileName)}
-        className="mt-10 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-shadow hover:shadow-[0_0_20px] hover:shadow-accent/40"
-      >
-        <Download className="size-4" />
-        {t(siteContent.resume.downloadResume)}
-      </a>
+        <div className="mt-10">
+          <p className="font-mono text-xs ltr:tracking-widest rtl:tracking-normal text-muted-foreground">
+            {t(siteContent.resume.coreSkillsLabel)}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            {siteContent.resume.skills.map((skill) => (
+              <span
+                key={getStableTextKey(skill)}
+                className="rounded-md border border-border bg-[#0a0814]/82 px-3 py-1.5 text-sm text-foreground"
+              >
+                {t(skill)}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <a
+          href={t(siteContent.resume.resumeUrl)}
+          download={t(siteContent.resume.resumeFileName)}
+          className="mt-10 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-shadow hover:shadow-[0_0_20px] hover:shadow-accent/40"
+        >
+          <Download className="size-4" />
+          {t(siteContent.resume.downloadResume)}
+        </a>
+      </div>
     </section>
   )
 }
@@ -101,7 +106,7 @@ function ContactRow({
   )
 
   const className =
-    'flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card/60 p-4 transition-colors'
+    'flex min-w-0 items-center gap-3 rounded-xl border border-border bg-[#0a0814]/82 p-4 transition-colors'
 
   const isExternal = href?.startsWith('http')
 
