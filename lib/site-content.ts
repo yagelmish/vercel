@@ -1,4 +1,5 @@
 import type { LocalizableText, LocalizedString } from '@/lib/i18n'
+import { getMediaUrl } from '@/lib/media'
 
 export type ContactIconKey = 'mail' | 'briefcase' | 'code' | 'pin'
 
@@ -102,6 +103,7 @@ export const siteContent = {
     },
   },
   overview: {
+    backgroundImage: getMediaUrl('/images/generl/mylab.png'),
     eyebrow: {
       en: 'OVERVIEW',
       he: 'סקירה כללית',
