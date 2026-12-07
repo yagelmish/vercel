@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     description: siteContent.meta.description.en,
     siteName: siteContent.brand.ownerName.en,
   },
+  verification: {
+    google: 'qDXKXi56U-PLH-F8sJVOZ4N7s4EePWHVGEVzJgTqCXw',
+  },
   icons: {
     icon: '/icon.svg',
   },
