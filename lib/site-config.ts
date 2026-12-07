@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { resolveText, type Locale } from '@/lib/i18n'
 import { getMediaUrl } from '@/lib/media'
 import { projectCards, type Project, type SectionId } from '@/lib/portfolio-data'
@@ -94,12 +95,26 @@ export function buildPortfolioJsonLd() {
         },
         ...(sameAs.length > 0 ? { sameAs } : {}),
         knowsAbout: skillKeywords,
-        subjectOf: {
-          '@type': 'DigitalDocument',
-          name: 'Yagel Mishalov Resume (PDF)',
-          url: getAbsoluteUrl(resolveText(siteContent.resume.resumeUrl, 'en')),
-          encodingFormat: 'application/pdf',
-        },
+        subjectOf: [
+          {
+            '@type': 'DigitalDocument',
+            name: 'Yagel Mishalov Resume (PDF)',
+            url: getAbsoluteUrl(resolveText(siteContent.resume.resumeUrl, 'en')),
+            encodingFormat: 'application/pdf',
+          },
+          {
+            '@type': 'DigitalDocument',
+            name: 'LLMs Index (llms.txt)',
+            url: getAbsoluteUrl('/llms.txt'),
+            encodingFormat: 'text/markdown',
+          },
+          {
+            '@type': 'DigitalDocument',
+            name: 'Full Engineering Portfolio Dossier (llms-full.txt)',
+            url: getAbsoluteUrl('/llms-full.txt'),
+            encodingFormat: 'text/markdown',
+          },
+        ],
       },
       {
         '@type': 'ProfilePage',
@@ -147,5 +162,18 @@ export function buildProjectJsonLd(project: Project) {
       '@id': `${SITE_URL}/#profile-page`,
       url: SITE_URL,
     },
+  }
+}
+
+export function buildMarkdownAlternates(pageMarkdownPath?: string): NonNullable<Metadata['alternates']>['types'] {
+  const links = [
+    { url: '/llms.txt', title: 'LLMs Index (llms.txt)' },
+    { url: '/llms-full.txt', title: 'Full Portfolio Dossier (llms-full.txt)' },
+  ]
+  if (pageMarkdownPath) {
+    links.push({ url: pageMarkdownPath, title: 'Page Markdown' })
+  }
+  return {
+    'text/markdown': links,
   }
 }

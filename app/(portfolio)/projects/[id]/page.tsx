@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { ProjectDetail } from '@/components/project-detail'
 import { getMediaUrl } from '@/lib/media'
 import { projectCards } from '@/lib/portfolio-data'
-import { buildProjectJsonLd } from '@/lib/site-config'
+import { buildMarkdownAlternates, buildProjectJsonLd } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 
 type ProjectPageProps = {
@@ -28,9 +28,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     description,
     alternates: {
       canonical: `/projects/${project.id}`,
-      types: {
-        'text/markdown': `/projects/${project.id}.md`,
-      },
+      types: buildMarkdownAlternates(`/projects/${project.id}.md`),
     },
     openGraph: {
       title: project.title.en,

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { ResumeSection } from '@/components/sections/resume-section'
+import { buildMarkdownAlternates } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 
 export const metadata: Metadata = {
@@ -7,9 +8,7 @@ export const metadata: Metadata = {
   description: siteContent.resume.bio.en,
   alternates: {
     canonical: '/resume',
-    types: {
-      'text/markdown': '/resume.md',
-    },
+    types: buildMarkdownAlternates('/resume.md'),
   },
   openGraph: {
     title: `${siteContent.brand.ownerName.en} — Resume & Contact`,

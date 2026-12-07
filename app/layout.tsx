@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Heebo, Geist_Mono } from 'next/font/google'
 import { ClarityAnalytics } from '@/components/clarity-analytics'
 import { LanguageProvider } from '@/components/language-provider'
-import { buildPortfolioJsonLd, SITE_URL } from '@/lib/site-config'
+import { buildMarkdownAlternates, buildPortfolioJsonLd, SITE_URL } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 import './globals.css'
 
@@ -17,9 +17,7 @@ export const metadata: Metadata = {
   description: siteContent.meta.description.en,
   alternates: {
     canonical: '/',
-    types: {
-      'text/markdown': '/llms.txt',
-    },
+    types: buildMarkdownAlternates(),
   },
   openGraph: {
     type: 'website',

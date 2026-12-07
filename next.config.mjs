@@ -13,6 +13,12 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      { source: '/.well-known/llms.txt', destination: '/llms.txt' },
+      { source: '/.well-known/llms-full.txt', destination: '/llms-full.txt' },
+    ]
+  },
 }
 
 export default nextConfig

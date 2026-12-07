@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { ProjectsGrid } from '@/components/sections/projects-grid'
+import { buildMarkdownAlternates } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 
 export const metadata: Metadata = {
@@ -7,9 +8,7 @@ export const metadata: Metadata = {
   description: siteContent.meta.description.en,
   alternates: {
     canonical: '/',
-    types: {
-      'text/markdown': '/projects.md',
-    },
+    types: buildMarkdownAlternates('/projects.md'),
   },
 }
 

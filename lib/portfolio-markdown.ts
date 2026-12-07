@@ -266,6 +266,7 @@ export function generateOverviewMarkdown(locale: Locale = 'en'): string {
     '',
     ...highlights,
     '',
+    `- [llms.txt](${getAbsoluteUrl(`/llms.txt${langSuffix}`)})`,
     `- [${l.fullDossier}](${getAbsoluteUrl(`/llms-full.txt${langSuffix}`)})`,
     `- [${l.resumeContact}](${getAbsoluteUrl(`/resume.md${langSuffix}`)})`,
     '',
@@ -303,6 +304,9 @@ export function generateResumeMarkdown(locale: Locale = 'en'): string {
     '',
     ...skills,
     '',
+    `- [llms.txt](${getAbsoluteUrl(`/llms.txt${locale === 'he' ? '?lang=he' : ''}`)})`,
+    `- [${l.fullDossier}](${getAbsoluteUrl(`/llms-full.txt${locale === 'he' ? '?lang=he' : ''}`)})`,
+    '',
   ].join('\n')
 }
 
@@ -337,6 +341,7 @@ export function generateProjectsIndexMarkdown(locale: Locale = 'en'): string {
     '',
     `- [${l.overview}](${getAbsoluteUrl(`/overview.md${langSuffix}`)})`,
     `- [${l.resumeContact}](${getAbsoluteUrl(`/resume.md${langSuffix}`)})`,
+    `- [llms.txt](${getAbsoluteUrl(`/llms.txt${langSuffix}`)})`,
     `- [${l.fullDossier}](${getAbsoluteUrl(`/llms-full.txt${langSuffix}`)})`,
     '',
     ...items,

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { OverviewSection } from '@/components/sections/overview-section'
+import { buildMarkdownAlternates } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 
 export const metadata: Metadata = {
@@ -7,9 +8,7 @@ export const metadata: Metadata = {
   description: siteContent.overview.bio.en,
   alternates: {
     canonical: '/overview',
-    types: {
-      'text/markdown': '/overview.md',
-    },
+    types: buildMarkdownAlternates('/overview.md'),
   },
   openGraph: {
     title: `${siteContent.brand.ownerName.en} — ${siteContent.overview.heading.en}`,
