@@ -1,20 +1,19 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
 import { Menu } from 'lucide-react'
 import { trackClarityLocale, trackClaritySection } from '@/components/clarity-analytics'
-import { Sidebar } from '@/components/sidebar'
-import { OverviewSection } from '@/components/sections/overview-section'
-import { ProjectsGrid } from '@/components/sections/projects-grid'
-import { ResumeSection } from '@/components/sections/resume-section'
-import { ProjectDetail } from '@/components/project-detail'
 import { useLanguage } from '@/components/language-provider'
-import { projectCards, type SectionId } from '@/lib/portfolio-data'
+import { Sidebar } from '@/components/sidebar'
+import { projectCards } from '@/lib/portfolio-data'
+import { getSectionFromPathname } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 import { cn } from '@/lib/utils'
 
-export default function Page() {
-  const [active, setActive] = useState<SectionId>('projects')
+export function PortfolioShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
+  const active = getSectionFromPathname(pathname)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { locale, t } = useLanguage()
 
@@ -43,7 +42,7 @@ export default function Page() {
       />
 
       <aside className="fixed inset-y-0 start-0 z-40 hidden w-72 border-e border-purple-500/20 bg-[#0a0518]/92 shadow-[8px_0_30px_rgba(139,92,246,0.07)] rtl:shadow-[-8px_0_30px_rgba(139,92,246,0.07)] md:block">
-        <Sidebar active={active} onSelect={setActive} onCloseMobile={() => setMobileOpen(false)} />
+        <Sidebar active={active} onCloseMobile={() => setMobileOpen(false)} />
       </aside>
 
       {mobileOpen && (
@@ -61,7 +60,7 @@ export default function Page() {
           mobileOpen ? 'translate-x-0 visible' : 'ltr:-translate-x-full rtl:translate-x-full invisible pointer-events-none'
         )}
       >
-        <Sidebar active={active} onSelect={setActive} onCloseMobile={() => setMobileOpen(false)} />
+        <Sidebar active={active} onCloseMobile={() => setMobileOpen(false)} />
       </aside>
 
       <div className="relative z-10 flex min-w-0 flex-1 flex-col md:ps-72">
@@ -80,14 +79,7 @@ export default function Page() {
         </header>
 
         <main className="min-w-0 flex-1 px-4 py-8 sm:px-10 sm:py-14 lg:px-14 lg:py-16 max-w-7xl mx-auto w-full">
-          {active === 'overview' && <OverviewSection />}
-          {active === 'projects' && <ProjectsGrid onSelectProject={setActive} />}
-
-          {/* Reset component state on project switch */}
-          {projectCards.some((p) => p.id === active) && (
-            <ProjectDetail key={active} projectId={active} onBack={() => setActive('projects')} />
-          )}
-          {active === 'resume' && <ResumeSection />}
+          {children}
         </main>
       </div>
     </div>

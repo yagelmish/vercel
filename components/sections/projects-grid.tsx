@@ -1,14 +1,16 @@
 'use client'
 
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import { useLanguage } from '@/components/language-provider'
 import { getStableTextKey } from '@/lib/i18n'
 import { getMediaUrl } from '@/lib/media'
-import { projectCards, type SectionId } from '@/lib/portfolio-data'
+import { projectCards } from '@/lib/portfolio-data'
+import { getRouteForSection } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 
-export function ProjectsGrid({ onSelectProject }: { onSelectProject: (id: SectionId) => void }) {
+export function ProjectsGrid() {
   const { t } = useLanguage()
 
   return (
@@ -28,7 +30,6 @@ export function ProjectsGrid({ onSelectProject }: { onSelectProject: (id: Sectio
           return (
             <article
               key={project.id}
-              onClick={() => onSelectProject(project.id as SectionId)}
               style={{ animationDelay: `${i * 90}ms` }}
               className="group relative flex min-w-0 animate-in flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] fade-in slide-in-from-bottom-4 fill-mode-both duration-500 ease-out transition-[transform,box-shadow] hover:-translate-y-1 hover:border-[#00f0ff]/30 hover:shadow-[0_0_25px_rgba(0,240,255,0.1)] cursor-pointer"
             >
@@ -88,7 +89,14 @@ export function ProjectsGrid({ onSelectProject }: { onSelectProject: (id: Sectio
                   <ArrowUpRight className="size-4 shrink-0 text-slate-500 transition-colors group-hover:text-[#00f0ff] rtl:-scale-x-100" />
                 </div>
 
-                <h3 className="mt-3 text-xl font-bold text-white">{title}</h3>
+                <h3 className="mt-3 text-xl font-bold text-white">
+                  <Link
+                    href={getRouteForSection(project.id)}
+                    className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#00f0ff]/60"
+                  >
+                    {title}
+                  </Link>
+                </h3>
 
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
                   {t(project.description)}

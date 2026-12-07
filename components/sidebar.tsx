@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import {
   ChevronDown,
   LayoutGrid,
@@ -15,16 +17,17 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { projectCards, type Project, type SectionId } from '@/lib/portfolio-data'
+import { getRouteForSection } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 import { cn } from '@/lib/utils'
 
 type NavProps = {
   active: SectionId
-  onSelect: (id: SectionId) => void
   onCloseMobile: () => void
 }
 
-export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
+export function Sidebar({ active, onCloseMobile }: NavProps) {
+  const router = useRouter()
   const { locale, toggleLocale, t } = useLanguage()
   const isProjectActive = active === 'projects' || projectCards.some((p) => p.id === active)
   const [projectsOpen, setProjectsOpen] = useState(isProjectActive)
@@ -37,11 +40,6 @@ export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
 
   const toggleCategory = (cat: 'hardware' | 'software' | 'learning') => {
     setOpenCategories((prev) => ({ ...prev, [cat]: !prev[cat] }))
-  }
-
-  const handleSelect = (id: SectionId) => {
-    onSelect(id)
-    onCloseMobile()
   }
 
   const hardwareProjects = projectCards.filter((p) => p.category === 'hardware')
@@ -78,10 +76,11 @@ export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
 
       <div className="flex flex-col gap-1">
         <NavButton
+          href={getRouteForSection('overview')}
           icon={LayoutGrid}
           label={t(siteContent.sidebar.nav.overview)}
           selected={active === 'overview'}
-          onClick={() => handleSelect('overview')}
+          onClick={onCloseMobile}
         />
 
         {/* Projects Main Dropdown */}
@@ -90,7 +89,10 @@ export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
             type="button"
             onClick={() => {
               setProjectsOpen((o) => !o)
-              if (!isProjectActive) handleSelect('projects')
+              if (!isProjectActive) {
+                router.push(getRouteForSection('projects'))
+                onCloseMobile()
+              }
             }}
             className={cn(
               'flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
@@ -129,7 +131,7 @@ export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
                 items={hardwareProjects}
                 activeId={active}
                 emptyLabel={t(siteContent.sidebar.noProjects)}
-                onSelectProject={handleSelect}
+                onCloseMobile={onCloseMobile}
               />
 
               <CategoryGroup
@@ -140,7 +142,7 @@ export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
                 items={softwareProjects}
                 activeId={active}
                 emptyLabel={t(siteContent.sidebar.noProjects)}
-                onSelectProject={handleSelect}
+                onCloseMobile={onCloseMobile}
               />
 
               {learningProjects.length > 0 && (
@@ -152,7 +154,7 @@ export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
                   items={learningProjects}
                   activeId={active}
                   emptyLabel={t(siteContent.sidebar.noProjects)}
-                  onSelectProject={handleSelect}
+                  onCloseMobile={onCloseMobile}
                 />
               )}
             </div>
@@ -160,10 +162,11 @@ export function Sidebar({ active, onSelect, onCloseMobile }: NavProps) {
         </div>
 
         <NavButton
+          href={getRouteForSection('resume')}
           icon={FileText}
           label={t(siteContent.sidebar.nav.resume)}
           selected={active === 'resume'}
-          onClick={() => handleSelect('resume')}
+          onClick={onCloseMobile}
         />
       </div>
 
@@ -214,7 +217,7 @@ interface CategoryGroupProps {
   items: Project[]
   activeId: SectionId
   emptyLabel: string
-  onSelectProject: (id: SectionId) => void
+  onCloseMobile: () => void
 }
 
 function CategoryGroup({
@@ -225,7 +228,7 @@ function CategoryGroup({
   items,
   activeId,
   emptyLabel,
-  onSelectProject,
+  onCloseMobile,
 }: CategoryGroupProps) {
   const { t } = useLanguage()
 
@@ -251,10 +254,10 @@ function CategoryGroup({
             items.map((proj) => {
               const ProjIcon = proj.icon
               return (
-                <button
+                <Link
                   key={proj.id}
-                  type="button"
-                  onClick={() => onSelectProject(proj.id as SectionId)}
+                  href={getRouteForSection(proj.id)}
+                  onClick={onCloseMobile}
                   className={cn(
                     'flex items-center gap-2 rounded-md px-2 py-1.5 text-start text-[12px] transition-colors hover:text-white truncate',
                     activeId === proj.id ? 'text-[#00f0ff] font-medium' : 'text-slate-400'
@@ -262,7 +265,7 @@ function CategoryGroup({
                 >
                   <ProjIcon className="size-3 shrink-0 opacity-70" />
                   <span className="truncate">{t(proj.title)}</span>
-                </button>
+                </Link>
               )
             })
           )}
@@ -273,19 +276,21 @@ function CategoryGroup({
 }
 
 function NavButton({
+  href,
   icon: Icon,
   label,
   selected,
   onClick,
 }: {
+  href: string
   icon: LucideIcon
   label: string
   selected: boolean
   onClick: () => void
 }) {
   return (
-    <button
-      type="button"
+    <Link
+      href={href}
       onClick={onClick}
       className={cn(
         'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-sm font-medium transition-colors',
@@ -294,6 +299,6 @@ function NavButton({
     >
       <Icon className="size-4 shrink-0" />
       <span className="truncate">{label}</span>
-    </button>
+    </Link>
   )
 }

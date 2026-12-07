@@ -1,14 +1,16 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { ArrowLeft, Play, Code as CodeIcon } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { getStableTextKey } from '@/lib/i18n'
 import { getMediaUrl } from '@/lib/media'
 import { projectCards, type ContentBlock } from '@/lib/portfolio-data'
+import { getRouteForSection } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
 
-export function ProjectDetail({ projectId, onBack }: { projectId: string; onBack: () => void }) {
+export function ProjectDetail({ projectId }: { projectId: string }) {
   const [videoLoaded, setVideoLoaded] = useState(true)
   const [heroImageLoaded, setHeroImageLoaded] = useState(true)
   const { t } = useLanguage()
@@ -178,13 +180,12 @@ export function ProjectDetail({ projectId, onBack }: { projectId: string; onBack
 
   return (
     <div className="min-w-0 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out pb-20">
-      <button
-        type="button"
-        onClick={onBack}
-        className="mb-10 sm:mb-12 flex items-center gap-2 text-sm font-semibold ltr:tracking-wider rtl:tracking-normal text-[#00f0ff] transition-colors hover:text-white uppercase"
+      <Link
+        href={getRouteForSection('projects')}
+        className="mb-10 sm:mb-12 flex w-fit items-center gap-2 text-sm font-semibold ltr:tracking-wider rtl:tracking-normal text-[#00f0ff] transition-colors hover:text-white uppercase"
       >
         <ArrowLeft className="size-4 rtl:rotate-180" /> {t(siteContent.projectDetail.backToIndex)}
-      </button>
+      </Link>
 
       {/* Header Section */}
       <div className="mb-10 sm:mb-12">
