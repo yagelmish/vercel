@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu } from 'lucide-react'
+import { trackClarityLocale, trackClaritySection } from '@/components/clarity-analytics'
 import { Sidebar } from '@/components/sidebar'
 import { OverviewSection } from '@/components/sections/overview-section'
 import { ProjectsGrid } from '@/components/sections/projects-grid'
@@ -15,7 +16,16 @@ import { cn } from '@/lib/utils'
 export default function Page() {
   const [active, setActive] = useState<SectionId>('projects')
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { t } = useLanguage()
+  const { locale, t } = useLanguage()
+
+  useEffect(() => {
+    const viewType = projectCards.some((p) => p.id === active) ? 'project' : active
+    trackClaritySection(active, viewType)
+  }, [active])
+
+  useEffect(() => {
+    trackClarityLocale(locale)
+  }, [locale])
 
   return (
     <div className="relative flex min-h-screen overflow-x-clip bg-[#030108]">
