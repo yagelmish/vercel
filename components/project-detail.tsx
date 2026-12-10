@@ -10,6 +10,7 @@ import { getMediaUrl } from '@/lib/media'
 import { projectCards, type ContentBlock } from '@/lib/portfolio-data'
 import { getRouteForSection } from '@/lib/site-config'
 import { siteContent } from '@/lib/site-content'
+import { cn } from '@/lib/utils'
 
 export function ProjectDetail({ projectId }: { projectId: string }) {
   const [videoLoaded, setVideoLoaded] = useState(true)
@@ -178,6 +179,8 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
   }
 
   const featuresBlock = project.contentBlocks.find((b) => b.type === 'features')
+  const heroImageUrl = getMediaUrl(project.image || `/images/${project.id}/hero.png`)
+  const isContainHero = project.heroFit === 'contain'
 
   return (
     <div className="min-w-0 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out pb-20">
@@ -221,11 +224,28 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
       {/* Hero Image */}
       {heroImageLoaded && (
         <div className="relative mb-12 sm:mb-14 h-[240px] sm:h-[340px] lg:h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0f] shadow-[0_0_50px_rgba(0,240,255,0.04)] flex items-center justify-center group">
+          {isContainHero && (
+            <>
+              <img
+                src={heroImageUrl}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#0b0b0f]/35"
+              />
+            </>
+          )}
           <img
-            src={getMediaUrl(project.image || `/images/${project.id}/hero.png`)}
+            src={heroImageUrl}
             alt={title}
             onError={() => setHeroImageLoaded(false)}
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className={cn(
+              'relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:scale-105',
+              isContainHero ? 'object-contain' : 'object-cover'
+            )}
           />
         </div>
       )}

@@ -18,6 +18,7 @@ export type SpecsBlock = { type: 'specs'; title: LocalizedString; description?: 
 export type ContentBlock = TextBlock | VideoBlock | CodeBlock | StepsBlock | FeaturesBlock | ImageBlock | SpecsBlock;
 
 export type ProjectStatusTone = 'active' | 'pilot' | 'progress' | 'completed';
+export type ProjectHeroFit = 'cover' | 'contain';
 
 export interface ProjectStatus {
   label: LocalizedString;
@@ -37,6 +38,7 @@ export interface Project {
   icon: LucideIcon;
   glyph: string;
   image?: string;
+  heroFit?: ProjectHeroFit;
   contentBlocks: ContentBlock[];
 }
 
@@ -75,6 +77,7 @@ export const projectCards: Project[] = [
     icon: Zap,
     glyph: 'SCT-013 · BQ25570 · ESP32-C3',
     image: getMediaUrl('/images/smart-meter/IMG_4524.jpg'),
+    heroFit: 'contain',
     contentBlocks: [
       {
         type: 'text',
@@ -237,6 +240,18 @@ export const projectCards: Project[] = [
             },
           },
         ],
+      },
+      {
+        type: 'image',
+        title: {
+          en: 'ESP32-C3 SuperMini Inside the Circuit',
+          he: 'בקר ESP32-C3 SuperMini בתוך המעגל',
+        },
+        url: getMediaUrl('/images/smart-meter/IMG_4396.HEIC'),
+        alt: {
+          en: 'ESP32-C3 SuperMini microcontroller wired inside the SmartEC prototype circuit',
+          he: 'בקר ESP32-C3 SuperMini משולב בתוך מעגל אב-הטיפוס של SmartEC',
+        },
       },
       {
         type: 'steps',
