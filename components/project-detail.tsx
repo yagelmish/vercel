@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Play, Code as CodeIcon } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
+import { ProjectStatusBadge } from '@/components/project-status-badge'
 import { getStableTextKey } from '@/lib/i18n'
 import { getMediaUrl } from '@/lib/media'
 import { projectCards, type ContentBlock } from '@/lib/portfolio-data'
@@ -189,8 +190,15 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
 
       {/* Header Section */}
       <div className="mb-10 sm:mb-12">
-        <div className="mb-4 text-xs font-semibold ltr:tracking-widest rtl:tracking-normal text-[#00f0ff] uppercase">
-          {t(project.label)}
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <div className="text-xs font-semibold ltr:tracking-widest rtl:tracking-normal text-[#00f0ff] uppercase">
+            {t(project.label)}
+          </div>
+          <ProjectStatusBadge
+            status={project.status}
+            prefix={t(siteContent.projectDetail.statusLabel)}
+            size="md"
+          />
         </div>
         <h1 className="mb-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl break-words">
           {title}

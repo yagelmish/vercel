@@ -158,6 +158,7 @@ function renderProjectDetailBody(project: Project, locale: Locale): string {
   const l = labels[locale]
   const title = resolveText(project.title, locale)
   const label = resolveText(project.label, locale)
+  const status = resolveText(project.status.label, locale)
   const summary = resolveText(project.pageDescription ?? project.description, locale)
   const tags = project.tags.map((tag) => resolveText(tag, locale)).join(', ')
 
@@ -167,6 +168,7 @@ function renderProjectDetailBody(project: Project, locale: Locale): string {
     `> ${summary}`,
     '',
     `- **${l.category}**: ${project.category} (${label})`,
+    `- **${l.status}**: ${status}`,
     `- **${l.technologies}**: ${tags}`,
     `- **${l.htmlUrl}**: ${getAbsoluteUrl(`/projects/${project.id}`)}`,
     `- **${l.markdownUrl}**: ${getAbsoluteUrl(`/projects/${project.id}.md`)}`,
@@ -201,9 +203,10 @@ export function generateLlmsTxt(locale: Locale = 'en'): string {
 
   const projectLines = projectCards.map((project) => {
     const title = resolveText(project.title, locale)
+    const status = resolveText(project.status.label, locale)
     const description = resolveText(project.description, locale)
     const tags = project.tags.map((tag) => resolveText(tag, locale)).join(', ')
-    return `- [${title}](${getAbsoluteUrl(`/projects/${project.id}.md`)}) ([HTML](${getAbsoluteUrl(`/projects/${project.id}`)})): ${description} [${l.tags}: ${tags}]`
+    return `- [${title}](${getAbsoluteUrl(`/projects/${project.id}.md`)}) ([HTML](${getAbsoluteUrl(`/projects/${project.id}`)})): ${description} [${l.status}: ${status}; ${l.tags}: ${tags}]`
   })
 
   const altLangLine =
@@ -320,12 +323,14 @@ export function generateProjectsIndexMarkdown(locale: Locale = 'en'): string {
   const items = projectCards.map((project) => {
     const title = resolveText(project.title, locale)
     const label = resolveText(project.label, locale)
+    const status = resolveText(project.status.label, locale)
     const description = resolveText(project.description, locale)
     const tags = project.tags.map((tag) => resolveText(tag, locale)).join(', ')
     return [
       `## ${title}`,
       '',
       `- **${l.category}**: ${project.category} (${label})`,
+      `- **${l.status}**: ${status}`,
       `- **${l.tags}**: ${tags}`,
       `- **${l.markdownUrl}**: ${getAbsoluteUrl(`/projects/${project.id}.md${langSuffix}`)}`,
       `- **${l.htmlUrl}**: ${getAbsoluteUrl(`/projects/${project.id}`)}`,

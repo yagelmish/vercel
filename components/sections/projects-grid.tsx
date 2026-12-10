@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import { useLanguage } from '@/components/language-provider'
+import { ProjectStatusBadge } from '@/components/project-status-badge'
 import { getStableTextKey } from '@/lib/i18n'
 import { getMediaUrl } from '@/lib/media'
 import { projectCards } from '@/lib/portfolio-data'
@@ -65,6 +66,11 @@ export function ProjectsGrid() {
                       'radial-gradient(circle, rgba(0, 240, 255, 0.22) 0%, rgba(0, 240, 255, 0.06) 45%, transparent 72%)',
                   }}
                 />
+
+                {/* Status badge */}
+                <div className="pointer-events-none absolute top-3 end-3 z-20 rounded-full bg-[#0b0b0f]/80">
+                  <ProjectStatusBadge status={project.status} size="sm" />
+                </div>
 
                 {/* Icon and technical glyph */}
                 <div className="relative z-10 flex h-full flex-col items-center justify-center gap-3">

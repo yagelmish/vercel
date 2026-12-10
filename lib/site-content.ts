@@ -179,6 +179,10 @@ export const siteContent = {
       en: 'snippet',
       he: 'קטע קוד',
     },
+    statusLabel: {
+      en: 'Status',
+      he: 'סטטוס',
+    },
   },
   resume: {
     eyebrow: {

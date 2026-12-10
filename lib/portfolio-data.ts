@@ -17,10 +17,18 @@ export type SpecsBlock = { type: 'specs'; title: LocalizedString; description?: 
 // Union of supported blocks
 export type ContentBlock = TextBlock | VideoBlock | CodeBlock | StepsBlock | FeaturesBlock | ImageBlock | SpecsBlock;
 
+export type ProjectStatusTone = 'active' | 'pilot' | 'progress' | 'completed';
+
+export interface ProjectStatus {
+  label: LocalizedString;
+  tone: ProjectStatusTone;
+}
+
 // --- 2. Project Interface ---
 export interface Project {
   id: string;
   category: 'software' | 'hardware' | 'learning';
+  status: ProjectStatus;
   label: LocalizedString;
   title: LocalizedString;
   description: LocalizedString;
@@ -37,6 +45,10 @@ export const projectCards: Project[] = [
   {
     id: 'smartec',
     category: 'hardware',
+    status: {
+      label: { en: 'PCB in Fabrication', he: 'PCB בייצור' },
+      tone: 'progress',
+    },
     label: {
       en: 'IOT · ENERGY HARVESTING · PCB',
       he: 'IoT · קצירת אנרגיה · PCB',
@@ -363,6 +375,10 @@ export const projectCards: Project[] = [
   {
     id: 'smart-home',
     category: 'hardware',
+    status: {
+      label: { en: 'Live Pilot', he: 'בהרצה' },
+      tone: 'pilot',
+    },
     label: {
       en: 'HOME AUTOMATION · IOT · ESP32',
       he: 'בית חכם · IoT · ESP32',
@@ -630,6 +646,10 @@ export const projectCards: Project[] = [
   {
     id: 'apple-pay-tracker',
     category: 'software',
+    status: {
+      label: { en: 'Active Product', he: 'מוצר פעיל' },
+      tone: 'active',
+    },
     label: {
       en: 'SOFTWARE & AUTOMATION',
       he: 'תוכנה ואוטומציה',
@@ -719,6 +739,10 @@ export const projectCards: Project[] = [
   {
     id: 'fsm',
     category: 'hardware',
+    status: {
+      label: { en: 'Completed', he: 'הושלם' },
+      tone: 'completed',
+    },
     label: {
       en: 'DIGITAL LOGIC · LEARNING LAB',
       he: 'לוגיקה ספרתית · התנסות ולמידה',
