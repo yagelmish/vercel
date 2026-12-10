@@ -720,190 +720,89 @@ export const projectCards: Project[] = [
     id: 'fsm',
     category: 'hardware',
     label: {
-      en: 'EMBEDDED LOGIC',
-      he: 'לוגיקה משובצת חומרה',
+      en: 'DIGITAL LOGIC · LEARNING LAB',
+      he: 'לוגיקה ספרתית · התנסות ולמידה',
     },
     title: {
-      en: 'Digital Safe Lock: FSM Implementation',
-      he: 'מנעול כספת דיגיטלי: מימוש מכונת מצבים (FSM)',
+      en: 'Digital Code Lock: FSM Learning Exercise',
+      he: 'מנעול קוד דיגיטלי: התנסות במכונת מצבים (FSM)',
     },
     description: {
-      en: 'Hardware-focused FSM architecture demonstrating discrete input processing, signal conditioning, and deterministic state transitions in embedded C with minimal MCU software overhead.',
-      he: 'ארכיטקטורת מכונת מצבים (FSM) ממוקדת חומרה, המדגימה עיבוד קלט דיסקרטי, ייצוב אותות ומעברי מצבים דטרמיניסטיים ב-C משובצת עם תקורת תוכנה מינימלית בבקר.',
+      en: 'A learning exercise in digital logic and hands-on hardware wiring—not a finished product, but a breadboard build using logic gates and D Flip-Flops to practice state tables, excitation equations, and physical circuit debugging.',
+      he: 'התנסות לימודית בלוגיקה ספרתית ובהתעסקות ישירה עם חומרה — לא מוצר שלם, אלא בנייה על מטריצה עם שערים לוגיים ודלגלגי D לצורך תרגול טבלאות מצבים, משוואות עירור וחיווט פיזי.',
     },
     pageDescription: {
-      en: 'A hardware-centric Finite State Machine (FSM) implementation designed to demonstrate low-level digital control logic with minimal software dependency. Built around an Arduino platform, the system relies on hardware debouncing, structured GPIO signal handling, and a strict deterministic state transition model written in low-level C to manage input validation and access control.',
-      he: 'מימוש מכונת מצבים סופית (FSM) מבוססת חומרה, שתוכנן כדי להדגים לוגיקת בקרה ספרתית ברמה נמוכה עם תלות מינימלית בתוכנה. המערכת, המשולבת עם פלטפורמת Arduino, מתבססת על סינון רעשים, טיפול מובנה באותות GPIO ומודל דטרמיניסטי קפדני למעברי מצבים לניהול אימות קלט ובקרת גישה.',
+      en: 'This is not a full or real-world product, but a hands-on learning exercise built to practice digital logic and gain experience working directly with hardware. On a breadboard, I wired a simple code-lock circuit from discrete logic gate ICs and D Flip-Flops to see state tables and excitation equations come alive physically, using an Arduino only as a 5V power supply and a basic clock pulse trigger.',
+      he: 'זהו אינו פרויקט יישומי או מוצר שלם, אלא התנסות לימודית שנועדה לתרגל לוגיקה ספרתית ולרכוש ניסיון בהתעסקות ישירה עם חומרה. על גבי מטריצה (Breadboard) נבנה מעגל פשוט של מנעול קוד בעזרת שערים לוגיים ודלגלגי D, כדי לחוות בפועל איך טבלאות מצבים ומשוואות עירור עובדות בחיווט פיזי — כשה-Arduino משמש רק כספק מתח 5V וכמחולל שעון בסיסי.',
     },
-    tags: ['ARDUINO', 'FSM', 'EMBEDDED C', { en: 'HARDWARE', he: 'חומרה' }],
+    tags: [{ en: 'DIGITAL LOGIC', he: 'לוגיקה ספרתית' }, 'FSM', 'BREADBOARD', 'ARDUINO'],
     icon: Lock,
-    glyph: 'FSM · I/O · LOGIC',
+    glyph: 'FSM · LOGIC · LAB',
     image: getMediaUrl('/images/fsm/hero.png'),
     contentBlocks: [
       {
         type: 'text',
-        title: { en: 'The Objective', he: 'מטרת הפרויקט' },
+        title: { en: 'The Objective: Experimentation & Learning', he: 'מטרת ההתנסות והלמידה' },
         content: {
-          en: 'Gaining hands-on experience in building a physical, discrete digital circuit from the ground up on a breadboard. The project focused on working directly with fundamental building blocks—combining discrete logic gates with D Flip-Flops for state storage, alongside developing formal state tables and deriving excitation equations to implement a synchronous Finite State Machine without relying on microcontroller software execution.',
-          he: 'צבירת ניסיון מעשי בבניית מעגל ספרתי פיזי ודיסקרטי מאפס על גבי מטריצה (Breadboard). הפרויקט התמקד בעבודה ישירה עם אבני הבניין הבסיסיות — שילוב שערים לוגיים דיסקרטיים עם דלגלגי D לשמירת מצב, לצד פיתוח טבלאות מצבים פורמליות וגזירת משוואות עירור למימוש מכונת מצבים סינכרונית (FSM) ללא תלות בהרצת לוגיקת המצבים בתוכנת המיקרו-בקר.',
+          en: 'The sole purpose of this build was learning digital logic and gaining hands-on experience working with physical hardware—not creating a finished or practical device. Starting from theory on paper (state tables and excitation equations for a synchronous Finite State Machine), I wanted to experience wiring a real circuit on a breadboard from scratch using discrete logic gates and D Flip-Flops, troubleshooting physical connections and signal timing instead of implementing the logic in software.',
+          he: 'מטרת הפרויקט הייתה התנסות בלוגיקה ספרתית ורכישת ניסיון בהתעסקות פיזית עם חומרה — ולא בניית מוצר שלם או יישומי. רציתי לקחת את התיאוריה מהמחברת (טבלאות מצבים ומשוואות עירור של מכונת מצבים סינכרונית) ולהתנסות בחיווט מעגל אמיתי על מטריצה מאפס עם רכיבי שערים לוגיים ודלגלגי D, כולל התמודדות עם מגעים, חוטים ותזמון במקום לממש את הלוגיקה בקוד.',
         },
       },
       {
         type: 'text',
-        title: { en: 'The Implementation', he: 'אופן המימוש' },
+        title: { en: 'How the Experiment Was Built', he: 'איך בנויה ההתנסות' },
         content: {
-          en: 'The physical circuit was implemented using discrete logic ICs and D Flip-Flop registers to handle state memory and Next-State gating. An Arduino microcontroller was utilized exclusively as a stable 5V power supply and an edge-controlled clock generator. Instead of a free-running oscillator, the Arduino generated deterministic clock pulses triggered by user keypad inputs—introducing a calculated delay to ensure input signals and setup times fully stabilize at the D Flip-Flop inputs before pulsing the clock, preventing metastability and ensuring reliable state transitions.',
-          he: 'המעגל הפיזי מומש באמצעות רכיבי לוגיקה דיסקרטיים ואוגרי D Flip-Flop לניהול זיכרון המצבים ולוגיקת המצב הבא. מיקרו-בקר ה-Arduino שימש אך ורק כספק מתח יציב של 5V וכמחולל שעון מבוקר-קצה. במקום מתנד חופשי, ה-Arduino יצר פעימות שעון דטרמיניסטיות בתגובה ללחיצות המשתמש — תוך הוספת השהיה מחושבת המבטיחה שאותות הקלט וזמני ה-Setup יתייצבו לחלוטין בכניסות ה-D Flip-Flop לפני עליית השעון, למניעת מטא-יציבות ולהבטחת מעברי מצבים אמינים.',
+          en: 'On the breadboard, discrete logic gate ICs compute the next state while D Flip-Flop chips hold the current state bits. To keep the test setup simple while learning, an Arduino was used purely as a 5V power source and a manual clock pulse trigger: whenever a 0 or 1 button is pressed, the Arduino waits briefly for the input to settle and outputs a single clock pulse to advance the Flip-Flops.',
+          he: 'על גבי המטריצה, רכיבי השערים הלוגיים מחשבים את המצב הבא ודלגלגי ה-D שומרים את המצב הנוכחי. כדי לפשט את סביבת הבדיקה במהלך הלמידה, ה-Arduino שימש אך ורק כמקור מתח של 5V וכטריגר שעון ידני: בכל לחיצה על כפתור 0 או 1, ה-Arduino ממתין השהיה קצרה להתייצבות האות ושולח פעימת שעון אחת שמקדמת את הדלגלגים לשלב הבא.',
         },
       },
       {
         type: 'video',
-        title: { en: 'Demo & Walkthrough', he: 'הדגמה והסבר' },
+        title: { en: 'Breadboard Demo', he: 'הדגמה על המטריצה' },
         url: getMediaUrl('/clips/fsm/demo.mp4'),
       },
       {
         type: 'steps',
-        title: { en: 'How It Works', he: 'איך זה עובד' },
+        title: { en: 'How the Circuit Works', he: 'איך המעגל פועל' },
         steps: [
           {
-            title: { en: 'Binary Input Reception', he: 'קליטת קלט בינארי' },
+            title: { en: 'Button Input (0 / 1)', he: 'קלט כפתורים (0 / 1)' },
             description: {
-              en: 'The FSM system receives a 0/1 input directly from the user via the input buttons.',
-              he: 'מערכת ה-FSM קולטת קלט של 0 או 1 ישירות מהמשתמש באמצעות לחצני הקלט.',
+              en: 'Pressing the 0 or 1 pushbutton sets the logic input level directly on the breadboard circuit.',
+              he: 'לחיצה על כפתור 0 או 1 קובעת את הרמה הלוגית של הכניסה ישירות במעגל שעל המטריצה.',
             },
           },
           {
-            title: { en: 'Controlled Clock Pulse', he: 'פעימת שעון מבוקרת' },
+            title: { en: 'Single Clock Pulse', he: 'פעימת שעון בודדת' },
             description: {
-              en: 'Following the input keystroke, a precise and synchronized clock pulse is generated by the Arduino controller.',
-              he: 'לאחר הלחיצה, בקר ה-Arduino מייצר פעימת שעון מדויקת ומסונכרנת.',
+              en: 'The Arduino detects the button press, waits briefly for contact bounce to settle, and triggers one clock pulse.',
+              he: 'ה-Arduino מזהה את הלחיצה, ממתין רגע להתייצבות המגעים, ומוציא פעימת שעון אחת לדלגלגים.',
             },
           },
           {
-            title: { en: 'Hardware Logic Execution', he: 'ביצוע לוגיקה בחומרה' },
+            title: { en: 'Hardware State Transition', he: 'מעבר מצב בחומרה' },
             description: {
-              en: 'Based on the previous state and the derived excitation equations, the signal propagates entirely through the hardware.',
-              he: 'בהתבסס על המצב הקודם ומשוואות העירור שנגזרו, האות מתקדם ומעובד כולו ברמת החומרה.',
+              en: 'The wired logic gates and D Flip-Flops evaluate and store the next state purely in hardware.',
+              he: 'השערים הלוגיים ודלגלגי ה-D מחשבים ושומרים את המצב הבא ישירות בחיווט החומרתי.',
             },
           },
           {
-            title: { en: 'Unlock Validation', he: 'אימות פתיחת הכספת' },
+            title: { en: 'LED Verification', he: 'חיווי LED לאימות הלוגיקה' },
             description: {
-              en: 'Upon reaching the correct final state, the indicator light illuminates to signal the safe is unlocked.',
-              he: 'עם ההגעה למצב הסופי התקין, נורית החיווי נדלקת ומסמנת שהכספת פתוחה.',
+              en: 'When the target bit sequence is entered, an indicator LED lights up to confirm the designed logic table works.',
+              he: 'כאשר מוזן רצף הסיביות הנכון, נורית LED נדלקת ומאמתת שטבלת המצבים שתוכננה פועלת כמצופה.',
             },
           },
         ],
       },
       {
-        type: 'code',
-        title: { en: 'System Synchronization Code', he: 'קוד סנכרון המערכת' },
-        description: {
-          en: 'Using AI tools to generate the Arduino code that synchronizes the system',
-          he: 'שימוש בכלי AI ליצירת קוד ה-Arduino המסנכרן את המערכת',
-        },
-        language: 'C++ / Arduino',
-        code: `/*
-  Synchronous code lock system - Code 1101 with overlap
-  Mixed button version:
-  - Button '1' is Normally Open (Pressed = LOW, Released = HIGH)
-  - Button '0' is Normally Closed (Pressed = HIGH, Released = LOW)
-*/
-
-// Input pin definitions (Buttons)
-const int button1Pin = 6; // Button '1' (Normally Open - connected to GND)
-const int button0Pin = 7; // Button '0' (Normally Closed - works in reverse!)
-
-// Output pin definitions (to matrix)
-const int dataPin = 2;    // Data line X (connected to 1D, pin 2 on 74HC74)
-const int clockPin = 3;   // Clock line CLK (connected to pins 3 and 11 on 74HC74)
-
-void setup() {
-  // Set buttons as inputs with internal pull-up resistors (INPUT_PULLUP)
-  pinMode(button1Pin, INPUT_PULLUP);
-  pinMode(button0Pin, INPUT_PULLUP);
-
-  // Set output pins for the matrix
-  pinMode(dataPin, OUTPUT);
-  pinMode(clockPin, OUTPUT);
-
-  // Initialize output lines to LOW
-  digitalWrite(clockPin, LOW);
-  digitalWrite(dataPin, LOW);
-
-  // Open serial communication for monitoring
-  Serial.begin(9600);
-  Serial.println("--- System Ready (Mixed Button Mode) ---");
-  Serial.println("Button '1' is Normally Open (NO)");
-  Serial.println("Button '0' is Normally Closed (NC)");
-
-  // Perform synchronous reset for the state machine on power-up (send two zeros)
-  softwareReset();
-}
-
-void loop() {
-  // --- Check Button '1' (Normally Open - standard) ---
-  if (digitalRead(button1Pin) == LOW) { // Pressed = LOW
-    delay(50); // Debounce
-    if (digitalRead(button1Pin) == LOW) {
-      Serial.println("Button '1' Pressed! Setting X = HIGH");
-      
-      digitalWrite(dataPin, HIGH); // Set input to 1 (The LED will turn on if we are in state S3)
-      
-      while (digitalRead(button1Pin) == LOW) { // Wait for release (return to HIGH)
-        delay(10); 
-      }
-      
-      Serial.println("Button '1' Released! Triggering Clock Pulse");
-      triggerClock();
-    }
-  }
-
-  // --- Check Button '0' (Normally Closed - works in reverse!) ---
-  if (digitalRead(button0Pin) == HIGH) { // Pressed = HIGH
-    delay(50); // Debounce
-    if (digitalRead(button0Pin) == HIGH) {
-      Serial.println("Button '0' Pressed! Setting X = LOW");
-      
-      digitalWrite(dataPin, LOW); // Set input to 0
-      
-      while (digitalRead(button0Pin) == HIGH) { // Wait for release (return to LOW)
-        delay(10); 
-      }
-      
-      Serial.println("Button '0' Released! Triggering Clock Pulse");
-      triggerClock();
-    }
-  }
-}
-
-// Function to generate a controlled clock pulse
-void triggerClock() {
-  digitalWrite(clockPin, HIGH);
-  delay(10); 
-  digitalWrite(clockPin, LOW);
-  delay(10); 
-}
-
-// Software synchronous reset function
-void softwareReset() {
-  digitalWrite(dataPin, LOW);
-  triggerClock();
-  triggerClock();
-  Serial.println("Software Reset Complete. Current State: S0 (00)");
-}
-  }
-}
-`,
-      },
-      {
         type: 'features',
-        title: { en: 'Key Features', he: 'מאפיינים מרכזיים' },
+        title: { en: 'What Was Practiced', he: 'מה תורגל בהתנסות' },
         features: [
-          { en: 'Discrete State Memory', he: 'זיכרון מצבים דיסקרטי' },
-          { en: 'Hardware Logic Gating', he: 'שערים לוגיים בחומרה' },
-          { en: 'Signal Stabilization', he: 'ייצוב אותות ומניעת רעשים' },
-          { en: 'Metastability Prevention', he: 'מניעת מטא-יציבות (Metastability)' },
+          { en: 'State tables & excitation equations', he: 'טבלאות מצבים ומשוואות עירור' },
+          { en: 'Discrete logic gates & D Flip-Flops', he: 'עבודה עם שערים לוגיים ודלגלגי D' },
+          { en: 'Breadboard wiring & debugging', he: 'חיווט פיזי ודיבאג על מטריצה' },
+          { en: 'Clock timing & signal settling', he: 'תזמון שעון והתייצבות אותות' },
         ],
       },
     ],
