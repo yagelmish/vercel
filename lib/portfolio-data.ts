@@ -188,8 +188,8 @@ export const projectCards: Project[] = [
           he: 'אתגר 3: יציבות שידור Wi-Fi, מניעת Brownout ואמינות נתונים',
         },
         content: {
-          en: 'Waking from deep sleep into Wi-Fi transmission drives sharp 150–250 mA current pulses that initially triggered brownout resets. Overnight logs also exposed missing early-morning samples (04:00–07:00)—a known SuperMini issue where the ceramic antenna sits adjacent to the 40 MHz crystal and disrupts RF lock at maximum TX power.\n\nThe solution — combined hardware & firmware hardening:',
-          he: 'במעבר משינה עמוקה לשידור Wi-Fi, צריכת ה-ESP32-C3 קופצת ממיקרו-אמפרים לפולסים חדים של 150–250mA שגרמו בתחילה לאתחולי נפילת מתח (Brownout). בנוסף, מדידות לילה גילו אובדן דגימות בשעות הקרות לפנות בוקר (04:00–07:00), תופעה מוכרת בלוחות SuperMini שבהם האנטנה הקרמית צמודה לגביש ה-40MHz ומשבשת את נעילת ה-RF בהספק שידור מרבי.\n\nהפתרון לבעיה — שילוב חומרה וקושחה יחד:',
+          en: 'Waking from deep sleep into Wi-Fi transmission drives sharp 150–250 mA current pulses that initially triggered brownout resets. Overnight logs also exposed missing early-morning samples (04:00–07:00).\n\nThe solution — combined hardware & firmware hardening:',
+          he: 'במעבר משינה עמוקה לשידור Wi-Fi, צריכת ה-ESP32-C3 קופצת ממיקרו-אמפרים לפולסים חדים של 150–250mA שגרמו בתחילה לאתחולי נפילת מתח (Brownout). בנוסף, מדידות לילה גילו אובדן דגימות בשעות הקרות לפנות בוקר (04:00–07:00).\n\nהפתרון לבעיה — שילוב חומרה וקושחה יחד:',
         },
         bullets: [
           {
@@ -198,8 +198,8 @@ export const projectCards: Project[] = [
               he: 'פתרון 1 — קבל גיבוי 220µF + כיול הספק שידור ל-8.5dBm',
             },
             text: {
-              en: 'Placed a 220 µF capacitor directly across the ESP32-C3 supply pins to absorb RF transients, and capped TX power at WIFI_POWER_8_5dBm—eliminating crystal interference and cutting peak TX current nearly in half (~250 mA → ~130 mA).',
-              he: 'הוצב קבל 220µF בצמוד לפיני ההזנה לספיגת פולסי ה-RF, והגבלת המשדר ל-WIFI_POWER_8_5dBm העלימה את הפרעות ה-RF לגביש וחתכה את זרם השיא בכמעט חצי (מ-~250mA ל-~130mA).',
+              en: 'Placed a 220 µF capacitor directly across the ESP32-C3 supply pins to absorb RF transients, and capped TX power at WIFI_POWER_8_5dBm—cutting peak TX current nearly in half (~250 mA → ~130 mA).',
+              he: 'הוצב קבל 220µF בצמוד לפיני ההזנה לספיגת פולסי ה-RF, והגבלת המשדר ל-WIFI_POWER_8_5dBm חתכה את זרם השיא בכמעט חצי (מ-~250mA ל-~130mA).',
             },
           },
           {
@@ -227,8 +227,8 @@ export const projectCards: Project[] = [
               he: 'תכנון PCB דו-שכבתי ב-EasyEDA ואזור Keepout ל-RF (הודפס וממתין להגעה)',
             },
             description: {
-              en: 'Converted the validated prototype into smartMeterPCB in EasyEDA Pro (Through-Hole components for easy assembly inside a DIN-rail housing, with JLCPCB Gerbers). Rotated the ESP32-C3 90° so the ceramic antenna sits over a dual-layer copper-free RF Keepout zone, accommodated CJMCU-25570’s mixed 3.50 mm / 2.54 mm pin pitch, and added a manual TX trigger on GPIO 5. The PCB has been fabricated and is awaiting delivery.',
-              he: 'האב-טיפוס הומר ללוח מודפס ייעודי (smartMeterPCB) ב-EasyEDA Pro ברכיבי Through-Hole נוחים להרכבה בתוך קופסת פס DIN (עם קובצי Gerber ל-JLCPCB). בקר ה-ESP32-C3 סובב ב-90° מעל אזור Keepout נקי מנחושת בשתי השכבות, טופלו מרווחי הרגליים השונים של מודול ה-CJMCU-25570 (3.50mm מול 2.54mm), ונוסף כפתור שידור ידני על GPIO 5. הלוח כבר הודפס וממתין להגעה להרכבה סופית.',
+              en: 'Converted the validated prototype into smartMeterPCB in EasyEDA Pro (Through-Hole components for easy assembly inside a DIN-rail housing, with NextPCB Gerbers). Rotated the ESP32-C3 90° so the ceramic antenna sits over a dual-layer copper-free RF Keepout zone, accommodated CJMCU-25570’s mixed 3.50 mm / 2.54 mm pin pitch, and added a manual TX trigger on GPIO 5. The PCB has been fabricated and is awaiting delivery.',
+              he: 'האב-טיפוס הומר ללוח מודפס ייעודי (smartMeterPCB) ב-EasyEDA Pro ברכיבי Through-Hole נוחים להרכבה בתוך קופסת פס DIN (עם קובצי Gerber ל-NextPCB). בקר ה-ESP32-C3 סובב ב-90° מעל אזור Keepout נקי מנחושת בשתי השכבות, טופלו מרווחי הרגליים השונים של מודול ה-CJMCU-25570 (3.50mm מול 2.54mm), ונוסף כפתור שידור ידני על GPIO 5. הלוח כבר הודפס וממתין להגעה להרכבה סופית.',
             },
           },
           {
@@ -237,8 +237,8 @@ export const projectCards: Project[] = [
               he: 'קליטת פולסים מהאופטוקופלר והגנת סוללה דו-שכבתית',
             },
             description: {
-              en: 'The private sub-meter’s internal optocoupler output connects to GPIO 4 (RTC wakeup) through a hardware RC filter (series resistor + 100 nF ceramic cap) against panel EMI and bounce. BQ25570 enforces hardware overcharge stop (4.07 V) and V_OK (2.85 V), while firmware samples an ADC1 divider on GPIO 0 via eFuse-calibrated analogReadMilliVolts() (±5–15 mV accuracy in ~4 ms) and skips Wi-Fi transmission below 3.2 V.',
-              he: 'יציאת האופטוקופלר הפנימית של המונה הפרטי מחוברת ל-GPIO 4 דרך מסנן RC חומרתי (נגד טורי + קבל קרמי 100nF) לסינון הפרעות אלקטרומגנטיות ו-Bounce. ה-BQ25570 מגן בחומרה (עצירת טעינה ב-4.07V ודגל V_OK ב-2.85V), ובמקביל הקושחה דוגמת מחלק מתח ב-GPIO 0 באמצעות כיול eFuse הפנימי (analogReadMilliVolts, דיוק ±5–15mV ב-4ms בלבד) ומדלגת על שידור מתחת ל-3.2V.',
+              en: 'The private sub-meter’s internal optocoupler output connects to GPIO 4 (RTC wakeup) through a hardware RC filter (series resistor + 100 nF ceramic cap) against panel EMI and bounce. BQ25570 enforces hardware overcharge stop (4.07 V) and V_OK (2.85 V), while firmware samples an ADC1 divider on GPIO 0 and skips Wi-Fi transmission below 3.2 V. In addition, the battery voltage is sent along with the meter reading data to track battery charging.',
+              he: 'יציאת האופטוקופלר הפנימית של המונה הפרטי מחוברת ל-GPIO 4 דרך מסנן RC חומרתי (נגד טורי + קבל קרמי 100nF) לסינון הפרעות אלקטרומגנטיות ו-Bounce. ה-BQ25570 מגן בחומרה (עצירת טעינה ב-4.07V ודגל V_OK ב-2.85V), ובמקביל הקושחה דוגמת מחלק מתח ב-GPIO 0 ומדלגת על שידור מתחת ל-3.2V. בנוסף, מתח הסוללה נשלח יחד עם נתוני הקריאה כדי לבצע מעקב אחרי טעינת הסוללה.',
             },
           },
           {
@@ -659,8 +659,8 @@ export const projectCards: Project[] = [
         type: 'text',
         title: { en: 'The Solution', he: 'הפתרון' },
         content: {
-          en: 'I built a completely seamless automation that runs entirely in the background. Every time a transaction is made using Apple Pay, the system automatically captures the vendor, amount, and date, categorizes the expense, and logs it directly into a tracking sheet.',
-          he: 'בניתי אוטומציה חלקה לחלוטין הפועלת באופן שקוף ברקע. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, המערכת לוכדת אוטומטית את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה ישירות בגיליון המעקב.',
+          en: 'I built a completely seamless automation that runs entirely in the background. Every time a transaction is made using Apple Pay, the system automatically captures the vendor, amount, and date, categorizes the expense, and logs it directly into a tracking sheet.\n\n15 families use the product to track their monthly expenses.',
+          he: 'בניתי אוטומציה חלקה לחלוטין הפועלת באופן שקוף ברקע. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, המערכת לוכדת אוטומטית את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה ישירות בגיליון המעקב.\n\n15 משפחות משתמשות במוצר כדי לעקוב אחרי ההוצאות החודשיות שלהן.',
         },
       },
       {
@@ -711,6 +711,7 @@ export const projectCards: Project[] = [
           { en: 'Smart categorization logic', he: 'לוגיקת סיווג חכמה לקטגוריות' },
           { en: 'Regex-based text extraction', he: 'חילוץ טקסט מבוסס Regex' },
           { en: 'Custom budget dashboard', he: 'לוח בקרה מותאם אישית לתקציב' },
+          { en: 'Used by 15 families for monthly expense tracking', he: 'בשימוש 15 משפחות למעקב הוצאות חודשי' },
         ],
       },
     ],

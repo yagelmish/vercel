@@ -415,8 +415,8 @@ After changes, verify that all existing projects still render correctly.
 
 A change is considered complete when:
 
-* TypeScript has no errors (`tsc --noEmit`).
-* The project builds successfully.
+* TypeScript has no errors (`tsc --noEmit`, e.g. `tsc --noEmit --incremental false`).
+* Do **not** run a local `next build` after edits (Vercel runs the full production build on commit & sync); verify with `tsc --noEmit` unless the user explicitly asks for a local build.
 * Existing projects still work in both English (`en` / LTR) and Hebrew (`he` / RTL).
 * All new text fields provide both `en` and `he` translations (`LocalizedString`) and no untranslated strings are hardcoded in components.
 * Existing visual behavior is preserved across both LTR and RTL layouts.
