@@ -74,7 +74,7 @@ export const projectCards: Project[] = [
     ],
     icon: Zap,
     glyph: 'SCT-013 · BQ25570 · ESP32-C3',
-    image: getMediaUrl('/images/smart-meter/%D7%94%D7%93%D7%9E%D7%99%D7%94.jpg'),
+    image: getMediaUrl('/images/smart-meter/IMG_4524.jpg'),
     contentBlocks: [
       {
         type: 'text',
@@ -146,6 +146,18 @@ export const projectCards: Project[] = [
         alt: {
           en: 'Custom 1N5817 Schottky bridge and DB107 voltage clamping circuit with LED indicator',
           he: 'גשר שוטקי 1N5817 ומעגל קטימת המתח עם DB107 ונורת הלד',
+        },
+      },
+      {
+        type: 'image',
+        title: {
+          en: 'Rectification Circuit',
+          he: 'מעגל היישור',
+        },
+        url: getMediaUrl('/images/smart-meter/%D7%9E%D7%A2%D7%92%D7%9C%20%D7%99%D7%A9%D7%95%D7%A8.PNG'),
+        alt: {
+          en: 'SmartEC rectification circuit',
+          he: 'תמונה של מעגל היישור ב-SmartEC',
         },
       },
       {
@@ -355,6 +367,18 @@ export const projectCards: Project[] = [
             },
           },
         ],
+      },
+      {
+        type: 'image',
+        title: {
+          en: 'The Vision',
+          he: 'החזון',
+        },
+        url: getMediaUrl('/images/smart-meter/%D7%94%D7%93%D7%9E%D7%99%D7%94.jpg'),
+        alt: {
+          en: 'SmartEC DIN-rail product render — final product vision',
+          he: 'הדמיית המוצר הסופי של SmartEC בקופסת פס DIN',
+        },
       },
       {
         type: 'features',
