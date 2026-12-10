@@ -247,7 +247,7 @@ export const projectCards: Project[] = [
           en: 'ESP32-C3 SuperMini Inside the Circuit',
           he: 'בקר ESP32-C3 SuperMini בתוך המעגל',
         },
-        url: getMediaUrl('/images/smart-meter/IMG_4396.HEIC'),
+        url: getMediaUrl('/images/smart-meter/IMG_4396.jpg'),
         alt: {
           en: 'ESP32-C3 SuperMini microcontroller wired inside the SmartEC prototype circuit',
           he: 'בקר ESP32-C3 SuperMini משולב בתוך מעגל אב-הטיפוס של SmartEC',
