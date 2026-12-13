@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, Play, Code as CodeIcon } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
@@ -15,6 +16,7 @@ import { cn } from '@/lib/utils'
 export function ProjectDetail({ projectId }: { projectId: string }) {
   const [videoLoaded, setVideoLoaded] = useState(true)
   const [heroImageLoaded, setHeroImageLoaded] = useState(true)
+  const [useRawHeroFallback, setUseRawHeroFallback] = useState(false)
   const { t } = useLanguage()
 
   const project = projectCards.find((p) => p.id === projectId)
@@ -93,6 +95,8 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
               <img
                 src={getMediaUrl(block.url)}
                 alt={block.alt ? t(block.alt) : block.title ? t(block.title) : title}
+                loading="lazy"
+                decoding="async"
                 className="block w-full h-auto sm:w-auto sm:max-w-full sm:max-h-[420px] lg:max-h-[460px] object-contain"
               />
             </div>
@@ -181,6 +185,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
   const featuresBlock = project.contentBlocks.find((b) => b.type === 'features')
   const heroImageUrl = getMediaUrl(project.image || `/images/${project.id}/hero.png`)
   const isContainHero = project.heroFit === 'contain'
+  const heroSizes = '(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1168px'
 
   return (
     <div className="min-w-0 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out pb-20">
@@ -226,27 +231,55 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         <div className="relative mb-12 sm:mb-14 h-[240px] sm:h-[340px] lg:h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0f] shadow-[0_0_50px_rgba(0,240,255,0.04)] flex items-center justify-center group">
           {isContainHero && (
             <>
-              <img
-                src={heroImageUrl}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
-              />
+              {useRawHeroFallback ? (
+                <img
+                  src={heroImageUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
+                />
+              ) : (
+                <Image
+                  src={heroImageUrl}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  quality={75}
+                  sizes={heroSizes}
+                  className="pointer-events-none z-0 scale-110 object-cover opacity-40 blur-2xl"
+                />
+              )}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[#0b0b0f]/35"
+                className="pointer-events-none absolute inset-0 z-0 bg-[#0b0b0f]/35"
               />
             </>
           )}
-          <img
-            src={heroImageUrl}
-            alt={title}
-            onError={() => setHeroImageLoaded(false)}
-            className={cn(
-              'relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:scale-105',
-              isContainHero ? 'object-contain' : 'object-cover'
-            )}
-          />
+          {useRawHeroFallback ? (
+            <img
+              src={heroImageUrl}
+              alt={title}
+              onError={() => setHeroImageLoaded(false)}
+              className={cn(
+                'relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:scale-105',
+                isContainHero ? 'object-contain' : 'object-cover'
+              )}
+            />
+          ) : (
+            <Image
+              src={heroImageUrl}
+              alt={title}
+              fill
+              preload
+              quality={75}
+              sizes={heroSizes}
+              onError={() => setUseRawHeroFallback(true)}
+              className={cn(
+                'z-10 transition-transform duration-700 ease-out group-hover:scale-105',
+                isContainHero ? 'object-contain' : 'object-cover'
+              )}
+            />
+          )}
         </div>
       )}
 

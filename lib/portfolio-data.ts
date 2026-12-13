@@ -48,8 +48,8 @@ export const projectCards: Project[] = [
     id: 'smartec',
     category: 'hardware',
     status: {
-      label: { en: 'PCB in Fabrication', he: 'PCB בייצור' },
-      tone: 'progress',
+      label: { en: 'Active MVP', he: 'MVP פעיל' },
+      tone: 'active',
     },
     label: {
       en: 'IOT · ENERGY HARVESTING · PCB',
@@ -76,7 +76,7 @@ export const projectCards: Project[] = [
     ],
     icon: Zap,
     glyph: 'SCT-013 · BQ25570 · ESP32-C3',
-    image: getMediaUrl('/images/smart-meter/IMG_4524.jpg'),
+    image: getMediaUrl('/images/smart-meter/product.png'),
     heroFit: 'contain',
     contentBlocks: [
       {
@@ -105,6 +105,18 @@ export const projectCards: Project[] = [
         type: 'video',
         title: { en: 'Demo & Walkthrough', he: 'הדגמה והסבר' },
         url: getMediaUrl('/clips/smart-meter/final.mp4'),
+      },
+      {
+        type: 'image',
+        title: {
+          en: 'SmartEC Hardware Setup',
+          he: 'מבט מקרוב על חומרת SmartEC',
+        },
+        url: getMediaUrl('/images/smart-meter/IMG_4524.jpg'),
+        alt: {
+          en: 'SmartEC energy-harvesting meter reader hardware',
+          he: 'חומרת מערכת SmartEC',
+        },
       },
       {
         type: 'text',
@@ -262,12 +274,12 @@ export const projectCards: Project[] = [
         steps: [
           {
             title: {
-              en: 'Custom 2-Layer EasyEDA PCB & RF Keepout (In Fabrication)',
-              he: 'תכנון PCB דו-שכבתי ב-EasyEDA ואזור Keepout ל-RF (הודפס וממתין להגעה)',
+              en: 'Custom 2-Layer EasyEDA PCB & RF Keepout (Fabricated & Assembled)',
+              he: 'תכנון PCB דו-שכבתי ב-EasyEDA ואזור Keepout ל-RF (הגיע והורכב)',
             },
             description: {
-              en: 'Converted the validated prototype into smartMeterPCB in EasyEDA Pro (Through-Hole components for easy assembly inside a DIN-rail housing, with NextPCB Gerbers). Rotated the ESP32-C3 90° so the ceramic antenna sits over a dual-layer copper-free RF Keepout zone, accommodated CJMCU-25570’s mixed 3.50 mm / 2.54 mm pin pitch, and added a manual TX trigger on GPIO 5. The PCB has been fabricated and is awaiting delivery.',
-              he: 'האב-טיפוס הומר ללוח מודפס ייעודי (smartMeterPCB) ב-EasyEDA Pro ברכיבי Through-Hole נוחים להרכבה בתוך קופסת פס DIN (עם קובצי Gerber ל-NextPCB). בקר ה-ESP32-C3 סובב ב-90° מעל אזור Keepout נקי מנחושת בשתי השכבות, טופלו מרווחי הרגליים השונים של מודול ה-CJMCU-25570 (3.50mm מול 2.54mm), ונוסף כפתור שידור ידני על GPIO 5. הלוח כבר הודפס וממתין להגעה להרכבה סופית.',
+              en: 'Converted the validated prototype into smartMeterPCB in EasyEDA Pro (Through-Hole components for easy assembly inside a DIN-rail housing, with NextPCB Gerbers). Rotated the ESP32-C3 90° so the ceramic antenna sits over a dual-layer copper-free RF Keepout zone, accommodated CJMCU-25570’s mixed 3.50 mm / 2.54 mm pin pitch, and added a manual TX trigger on GPIO 5. The fabricated PCB has arrived and been assembled.',
+              he: 'האב-טיפוס הומר ללוח מודפס ייעודי (smartMeterPCB) ב-EasyEDA Pro ברכיבי Through-Hole נוחים להרכבה בתוך קופסת פס DIN (עם קובצי Gerber ל-NextPCB). בקר ה-ESP32-C3 סובב ב-90° מעל אזור Keepout נקי מנחושת בשתי השכבות, טופלו מרווחי הרגליים השונים של מודול ה-CJMCU-25570 (3.50mm מול 2.54mm), ונוסף כפתור שידור ידני על GPIO 5. הלוח כבר הגיע מייצור והורכב.',
             },
           },
           {
@@ -312,6 +324,18 @@ export const projectCards: Project[] = [
         alt: {
           en: 'Custom 2-layer EasyEDA Pro PCB layout with RF keepout zone and RC pulse filter',
           he: 'פריסת ה-PCB הדו-שכבתית ב-EasyEDA Pro עם אזור RF Keepout ומסנן RC',
+        },
+      },
+      {
+        type: 'image',
+        title: {
+          en: 'Custom 2-Layer PCB (smartMeterPCB)',
+          he: 'הלוח המודפס הייעודי (PCB)',
+        },
+        url: getMediaUrl('/images/smart-meter/PCB.jpg'),
+        alt: {
+          en: 'SmartEC custom 2-layer PCB (smartMeterPCB)',
+          he: 'הלוח המודפס הייעודי של מערכת SmartEC',
         },
       },
       {
