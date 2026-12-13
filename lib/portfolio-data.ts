@@ -107,18 +107,6 @@ export const projectCards: Project[] = [
         url: getMediaUrl('/clips/smart-meter/final.mp4'),
       },
       {
-        type: 'image',
-        title: {
-          en: 'SmartEC Hardware Setup',
-          he: 'מבט מקרוב על חומרת SmartEC',
-        },
-        url: getMediaUrl('/images/smart-meter/IMG_4524.jpg'),
-        alt: {
-          en: 'SmartEC energy-harvesting meter reader hardware',
-          he: 'חומרת מערכת SmartEC',
-        },
-      },
-      {
         type: 'text',
         title: {
           en: 'Hurdle 1: Current Source (CT) vs. Voltage-Source MPPT (BQ25570)',
