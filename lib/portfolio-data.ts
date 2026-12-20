@@ -232,7 +232,7 @@ export const projectCards: Project[] = [
           {
             title: {
               en: 'Solution 2 — RTC Batching & MQTTS to Self-Hosted ThingsBoard',
-              he: 'פתרון 2 — אגירת RTC ל-48 שעות ושידור מרוכז ל-ThingsBoard',
+              he: 'פתרון 2 — אגירת RTC ל-12 שעות ושידור מרוכז ל-ThingsBoard',
             },
             text: {
               en: 'Eliminated silent MQTT drops by expanding PubSubClient’s buffer to 8 KB, flushing client.loop(), and disconnecting cleanly before sleep. Waking hourly for <10 ms with Wi-Fi OFF to log NTP-timestamped HourlyRecord structs in RTC_DATA_ATTR—then transmitting every 12 hours to a self-hosted ThingsBoard VM—cuts up to 95% of Wi-Fi energy and prevents data loss during outages.',
@@ -382,8 +382,8 @@ export const projectCards: Project[] = [
           {
             label: { en: 'Zero-Charge Autonomy', he: 'עמידות ללא טעינה' },
             value: {
-              en: '~267 days continuous operation on the 800 mAh battery alone',
-              he: 'כ-267 ימי עבודה רצופים על סוללת ה-800mAh כמאגר גישור',
+              en: '~267 days conservative no-charge estimate on the 800 mAh battery (sleep-only math at 45–60 µA is 550+ days; estimate allows for usable capacity, Wi-Fi bursts and self-discharge)',
+              he: 'כ-267 ימים כהערכה שמרנית ללא טעינה על סוללת ה-800mAh (חישוב שינה בלבד ב-45–60µA נותן 550+ ימים; ההערכה מביאה בחשבון קיבולת שמישה, פרצי Wi-Fi ופריקה עצמית)',
             },
           },
           {
@@ -414,10 +414,10 @@ export const projectCards: Project[] = [
           { en: 'No electrician or panel outlet required (DIN-rail)', he: 'ללא חשמלאי וללא שקע בארון החשמל (פס DIN)' },
           { en: 'SCT-013-000 + BQ25570 phase energy harvesting', he: 'קצירת אנרגיה מפאזה: SCT-013-000 + BQ25570' },
           { en: '45–60 µA sleep draw (~267 days no-charge runtime)', he: 'צריכת שינה 45–60 µA (~267 ימים ללא טעינה)' },
-          { en: 'Net-positive daily energy balance (+2 mV/day+)', he: 'מאזן אנרגטי יומי חיובי (+2mV ומעלה ליממה)' },
+          { en: 'Net-positive daily energy balance (+2 mV/day or more)', he: 'מאזן אנרגטי יומי חיובי (+2mV ומעלה ליממה)' },
           { en: 'Reads internal optocoupler + HW RC filter', he: 'קריאה מאופטוקופלר פנימי + מסנן RC חומרתי' },
           { en: 'Custom 2-layer EasyEDA PCB with RF Keepout', he: 'PCB דו-שכבתי ייעודי ב-EasyEDA עם RF Keepout' },
-          { en: '48h RTC batching to self-hosted ThingsBoard', he: 'אגירת RTC ל-48 שעות ושידור MQTTS ל-ThingsBoard' },
+          { en: '12h RTC batching to self-hosted ThingsBoard', he: 'אגירת RTC ל-12 שעות ושידור MQTTS ל-ThingsBoard' },
           { en: 'Captive Portal auto-calibration + UART sniffer', he: 'כיול פולס אוטומטי בפורטל + בקר Sniffer לדיבאג' },
         ],
       },

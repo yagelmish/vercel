@@ -89,7 +89,7 @@ export const siteContent = {
     },
     availability: {
       en: 'Available for Opportunities',
-      he: 'זמין להרפתקאות חדשות',
+      he: 'זמין להזדמנויות',
     },
     languageSwitch: {
       switchToLabel: {
@@ -113,8 +113,8 @@ export const siteContent = {
       he: 'סטודנט לתואר ראשון (B.Sc.) בהנדסת חשמל ואלקטרוניקה',
     },
     bio: {
-      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University, focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32, Raspberry Pi), energy harvesting, and sensor integration. I am currently seeking a student engineering position (available 2–3 days a week) to contribute my practical skills within a dynamic R&D team.',
-      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל, המתמקד בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסה (זמינות של 2–3 ימים בשבוע) כדי לתרום מכישוריי במסגרת צוות מו״פ דינמי.',
+      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University (GPA 100.0), focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32, Raspberry Pi), energy harvesting, and sensor integration. I am currently seeking a Hardware Engineering student position (Board Design; available 2–3 days a week on-site, geographically flexible) to contribute my practical skills within a dynamic R&D team.',
+      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל (ממוצע 100.0), המתמקד בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסת חומרה (Board Design; זמינות של 2–3 ימים בשבוע באתר, גמיש גיאוגרפית) כדי לתרום מכישוריי במסגרת צוות מו״פ דינמי.',
     },
     location: {
       en: 'Israel',
@@ -134,7 +134,7 @@ export const siteContent = {
       },
       {
         label: { en: 'Skills', he: 'כישורים' },
-        value: 'C · C++ · Python · EasyEDA · uC · Prototyping',
+        value: '\u2066C · C++ · Python · EasyEDA · uC · Prototyping\u2069',
       },
       {
         label: { en: 'Hardware', he: 'חומרה' },
@@ -240,7 +240,7 @@ export const siteContent = {
       'ESP32',
       'Arduino',
       'Raspberry Pi',
-      'C / C++',
+      '\u2066C / C++\u2069',
       'Python',
       'IoT',
       { en: 'Energy Harvesting', he: 'קצירת אנרגיה' },
