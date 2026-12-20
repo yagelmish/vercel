@@ -194,8 +194,8 @@ export const siteContent = {
       he: 'מחפש משרת סטודנט בהנדסת חומרה',
     },
     bio: {
-      en: "I'm seeking a student or junior engineering position. I'd be glad to share code, schematics, and project write-ups.",
-      he: 'אני מחפש משרת סטודנט או תפקיד מהנדס ג\'וניור. אשמח לשתף קוד, סכמות חשמליות ותיעוד פרויקטים.',
+      en: "I'm actively seeking a student or junior engineering position. I'd be glad to share code, schematics, and project write-ups.",
+      he: 'אני מחפש באופן פעיל משרת סטודנט או תפקיד מהנדס ג\'וניור. אשמח לשתף קוד, סכמות חשמליות ותיעוד פרויקטים.',
     },
     contactItems: [
       {
