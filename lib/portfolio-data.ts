@@ -123,8 +123,8 @@ export const projectCards: Project[] = [
               he: 'פתרון 1 — יישור דל-מפל',
             },
             text: {
-              en: 'Replaced standard ~1.4 V silicon bridges with a 4× 1N5817 Schottky Graetz bridge (~0.22 V per diode), verified on the bench converting 550 mV AC into 330 mV DC.',
-              he: 'במקום גשר סיליקון סטנדרטי שהיה מפיל ~1.4V, נבנה גשר גרץ מארבע דיודות שוטקי 1N5817 עם מפל של ~0.22V לדיודה בלבד (אומת במדידה: 550mV AC מומרים ל-330mV DC).',
+              en: 'Replaced standard ~1.4 V silicon bridges with a 4× 1N5817 Schottky Graetz bridge (~0.22 V per diode), verified on the bench converting 550 mV RMS AC into ~330 mV DC (two conducting diodes at ~0.22 V each at these currents).',
+              he: 'במקום גשר סיליקון סטנדרטי שהיה מפיל ~1.4V, נבנה גשר גרץ מארבע דיודות שוטקי 1N5817 עם מפל של ~0.22V לדיודה בלבד (אומת במדידה: 550mV RMS מומרים לכ-330mV DC, כששתי דיודות מוליכות בכל רגע במפל של ~0.22V כל אחת בזרמים אלה).',
             },
           },
           {
@@ -170,8 +170,8 @@ export const projectCards: Project[] = [
           he: 'אתגר 2: המלחמה על המיקרו-אמפרים — לצוד זליגות סמויות',
         },
         content: {
-          en: 'Under a 10–12 A water heater load, the circuit harvests ~1.85–2.05 mA into the battery (~2.5–3.0 mAh per 1–1.5 h daily heating cycle). For net-positive autonomy, total average consumption had to fall well below 100 µA—yet early field runs showed 11–14 mV overnight voltage drops (~1.0–1.3 mA average draw). Systematic isolation revealed two hidden quiescent drains.\n\nThe solution — eliminating both quiescent drains:',
-          he: 'כאשר דוד השמש פועל (10–12A), המערכת קוצרת לסוללה ~1.85–2.05mA — כלומר שעה עד שעה וחצי של דוד ביום מכניסות כ-2.5–3.0mAh. כדי לשמור על עודף אנרגטי, הצריכה הממוצעת של המעגל כולו חייבת לרדת מתחת ל-100µA. בניסויי השטח הראשונים נמדדה ירידת מתח לילית של 11–14mV (צריכה ממוצעת של ~1.0–1.3mA) לאחר שהתגלו שני "גנבי אנרגיה" שקטים.\n\nהפתרון לבעיה — נטרול שתי הזליגות:',
+          en: 'Under a 10–12 A water heater load, the circuit harvests ~1.85–2.05 mA into the battery (~1.9–3.1 mAh per 1–1.5 h daily heating cycle). For net-positive autonomy, total average consumption had to fall well below 100 µA—yet early field runs showed 11–14 mV overnight voltage drops (~1.0–1.3 mA average draw). Systematic isolation revealed two hidden quiescent drains.\n\nThe solution — eliminating both quiescent drains:',
+          he: 'כאשר דוד השמש פועל (10–12A), המערכת קוצרת לסוללה ~1.85–2.05mA — כלומר שעה עד שעה וחצי של דוד ביום מכניסות כ-1.9–3.1mAh. כדי לשמור על עודף אנרגטי, הצריכה הממוצעת של המעגל כולו חייבת לרדת מתחת ל-100µA. בניסויי השטח הראשונים נמדדה ירידת מתח לילית של 11–14mV (צריכה ממוצעת של ~1.0–1.3mA) לאחר שהתגלו שני "גנבי אנרגיה" שקטים.\n\nהפתרון לבעיה — נטרול שתי הזליגות:',
         },
         bullets: [
           {
@@ -180,8 +180,8 @@ export const projectCards: Project[] = [
               he: 'פתרון 1 — הסרת נורת ה-Power האדומה ב-ESP32-C3',
             },
             text: {
-              en: 'The SuperMini’s red power LED alone drew 0.64–1.40 mA continuously—15× to 30× more than the rest of the sleeping system. Physically removing it extended standalone battery autonomy (zero charging) from ~24 days to ~267 days.',
-              he: 'נורת ה-Power על לוח ה-SuperMini משכה לבדה 0.64–1.40mA ברציפות — פי 15 עד 30 מכל שאר המערכת במצב שינה. הסרתה הפיזית האריכה את אוטונומיית הסוללה (ללא טעינה כלל) מכ-24 ימים לכ-267 ימים.',
+              en: 'The SuperMini’s red power LED alone drew 0.64–1.40 mA continuously—10× to 30× more than the rest of the sleeping system. Physically removing it extended standalone battery autonomy (zero charging) from ~24 days to ~267 days.',
+              he: 'נורת ה-Power על לוח ה-SuperMini משכה לבדה 0.64–1.40mA ברציפות — פי 10 עד 30 מכל שאר המערכת במצב שינה. הסרתה הפיזית האריכה את אוטונומיית הסוללה (ללא טעינה כלל) מכ-24 ימים לכ-267 ימים.',
             },
           },
           {
@@ -190,8 +190,8 @@ export const projectCards: Project[] = [
               he: 'פתרון 2 — ניתוק ממיר ה-Buck הפנימי של ה-BQ25570',
             },
             text: {
-              en: 'Tying V_OK to V_EN kept the BQ25570’s internal Buck regulator idling at 200 µA constantly. Disconnecting V_EN and powering the ESP32-C3 directly from VBAT through its low-dropout LDO cut total sleep draw down to ~45–60 µA.',
-              he: 'חיבור פין V_OK אל V_EN השאיר את ממיר המתח הפנימי דולק בסרק וצרך 200µA קבועים. ניתוק V_EN והזנת ה-ESP32-C3 ישירות מהסוללה דרך מייצב ה-LDO הפנימי חתכו את זרם השינה הכולל ל-45–60 µA בלבד.',
+              en: 'Tying V_OK to V_EN kept the BQ25570 buck output path enabled and added a measured ~200 µA of extra system draw (the chip itself is nanopower at ~488 nA IQ, so the extra draw came from the module/output path, not the IC). Disconnecting V_EN and powering the ESP32-C3 directly from VBAT through its low-dropout LDO cut total sleep draw down to ~45–60 µA.',
+              he: 'חיבור פין V_OK אל V_EN השאיר את מסלול מוצא ה-Buck פעיל והוסיף כ-200µA מדודים לצריכת המערכת (השבב עצמו הוא nanopower עם IQ של כ-488nA, כך שהצריכה העודפת באה מהמודול/מסלול המוצא ולא מהשבב). ניתוק V_EN והזנת ה-ESP32-C3 ישירות מהסוללה דרך מייצב ה-LDO הפנימי חתכו את זרם השינה הכולל ל-45–60 µA בלבד.',
             },
           },
         ],
@@ -232,11 +232,11 @@ export const projectCards: Project[] = [
           {
             title: {
               en: 'Solution 2 — RTC Batching & MQTTS to Self-Hosted ThingsBoard',
-              he: 'פתרון 2 — אגירת RTC ל-12 שעות ושידור מרוכז ל-ThingsBoard',
+              he: 'פתרון 2 — אגירת RTC ל-24 שעות ושידור מרוכז ל-ThingsBoard',
             },
             text: {
-              en: 'Eliminated silent MQTT drops by expanding PubSubClient’s buffer to 8 KB, flushing client.loop(), and disconnecting cleanly before sleep. Waking hourly for <10 ms with Wi-Fi OFF to log NTP-timestamped HourlyRecord structs in RTC_DATA_ATTR—then transmitting every 12 hours to a self-hosted ThingsBoard VM—cuts up to 95% of Wi-Fi energy and prevents data loss during outages.',
-              he: 'נפתרו נפילות שקטות של חבילות MQTT ע"י הגדלת חוצץ PubSubClient ל-8KB, קריאות client.loop() וניתוק יזום לפני שינה. הבקר מתעורר מדי שעה עם רדיו כבוי לפחות מ-10ms לשמירת דגימות ב-RTC_DATA_ATTR עם חותמת זמן NTP, ומשדר מרוכז כל 12 שעות אל שרת ThingsBoard עצמאי בענן — מה שחוסך עד 95% מאנרגיית ה-Wi-Fi ומונע אובדן מידע בניתוקי רשת.',
+              en: 'Eliminated silent MQTT drops by expanding PubSubClient’s buffer to 8 KB, flushing client.loop(), and disconnecting cleanly before sleep. Waking hourly for <10 ms with Wi-Fi OFF to log NTP-timestamped HourlyRecord structs in RTC_DATA_ATTR—then transmitting every 24 hours to a self-hosted ThingsBoard VM—cuts up to 95% of Wi-Fi energy and prevents data loss during outages.',
+              he: 'נפתרו נפילות שקטות של חבילות MQTT ע"י הגדלת חוצץ PubSubClient ל-8KB, קריאות client.loop() וניתוק יזום לפני שינה. הבקר מתעורר מדי שעה עם רדיו כבוי לפחות מ-10ms לשמירת דגימות ב-RTC_DATA_ATTR עם חותמת זמן NTP, ומשדר מרוכז כל 24 שעות אל שרת ThingsBoard עצמאי בענן — מה שחוסך עד 95% מאנרגיית ה-Wi-Fi ומונע אובדן מידע בניתוקי רשת.',
             },
           },
         ],
@@ -368,8 +368,8 @@ export const projectCards: Project[] = [
           {
             label: { en: 'Harvesting Rate (Heater ON)', he: 'קצב טעינה (דוד פעיל)' },
             value: {
-              en: '~1.85–2.05 mA (~2.5–3.0 mAh per average 1–1.5 h daily cycle)',
-              he: '~1.85mA–2.05mA (כ-2.5mAh–3.0mAh ליום עבודה ממוצע)',
+              en: '~1.85–2.05 mA (~1.9–3.1 mAh per average 1–1.5 h daily cycle)',
+              he: '~1.85mA–2.05mA (כ-1.9mAh–3.1mAh ליום עבודה ממוצע)',
             },
           },
           {
@@ -382,8 +382,8 @@ export const projectCards: Project[] = [
           {
             label: { en: 'Zero-Charge Autonomy', he: 'עמידות ללא טעינה' },
             value: {
-              en: '~267 days conservative no-charge estimate on the 800 mAh battery (sleep-only math at 45–60 µA is 550+ days; estimate allows for usable capacity, Wi-Fi bursts and self-discharge)',
-              he: 'כ-267 ימים כהערכה שמרנית ללא טעינה על סוללת ה-800mAh (חישוב שינה בלבד ב-45–60µA נותן 550+ ימים; ההערכה מביאה בחשבון קיבולת שמישה, פרצי Wi-Fi ופריקה עצמית)',
+              en: '~267 days conservative no-charge estimate on the 800 mAh battery (daily budget ~1.2–1.8 mAh for sleep plus one Wi-Fi session, 1–3%/month self-discharge, and only ~65–75% usable capacity between the 4.07 V charge stop and 3.2 V cutoff; sleep-only math at 45–60 µA is 550+ days)',
+              he: 'כ-267 ימים כהערכה שמרנית ללא טעינה על סוללת ה-800mAh (תקציב יומי של כ-1.2–1.8mAh לשינה ולשידור Wi-Fi אחד, פריקה עצמית של 1–3% בחודש, ורק כ-65–75% קיבולת שמישה בין עצירת טעינה ב-4.07V לסף 3.2V; חישוב שינה בלבד ב-45–60µA נותן 550+ ימים)',
             },
           },
           {
@@ -417,7 +417,7 @@ export const projectCards: Project[] = [
           { en: 'Net-positive daily energy balance (+2 mV/day or more)', he: 'מאזן אנרגטי יומי חיובי (+2mV ומעלה ליממה)' },
           { en: 'Reads internal optocoupler + HW RC filter', he: 'קריאה מאופטוקופלר פנימי + מסנן RC חומרתי' },
           { en: 'Custom 2-layer EasyEDA PCB with RF Keepout', he: 'PCB דו-שכבתי ייעודי ב-EasyEDA עם RF Keepout' },
-          { en: '12h RTC batching to self-hosted ThingsBoard', he: 'אגירת RTC ל-12 שעות ושידור MQTTS ל-ThingsBoard' },
+          { en: '24h RTC batching to self-hosted ThingsBoard', he: 'אגירת RTC ל-24 שעות ושידור MQTTS ל-ThingsBoard' },
           { en: 'Captive Portal auto-calibration + UART sniffer', he: 'כיול פולס אוטומטי בפורטל + בקר Sniffer לדיבאג' },
         ],
       },
