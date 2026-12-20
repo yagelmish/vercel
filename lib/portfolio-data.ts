@@ -64,8 +64,8 @@ export const projectCards: Project[] = [
       he: 'מערכת IoT זולה יחסית להתקנה חד-פעמית על פס DIN עבור בעלי יחידות דיור מושכרות — ללא חשמלאי וללא שקע בארון החשמל. קוצרת אנרגיה משנאי זרם על קו הדוד (SCT-013-000 + BQ25570) לסוללת 800mAh, קוראת פולסים מהאופטוקופלר של המונה, וצורכת 45–60 µA בשינה.',
     },
     pageDescription: {
-      en: 'A low-cost IoT device for automated remote electricity meter reading in rental units, installed once on a DIN rail without an electrician or a panel outlet. It harvests energy from the phase wire and sends usage data to a self-hosted ThingsBoard server.',
-      he: 'מכשיר IoT זול יחסית לקריאת מוני חשמל אוטומטית מרחוק ביחידות דיור מושכרות, בהתקנה חד-פעמית על פס DIN ללא חשמלאי וללא שקע בארון החשמל. המערכת קוצרת אנרגיה מגיד הפאזה ושולחת את נתוני הצריכה לשרת ThingsBoard עצמאי.',
+      en: 'A low-cost IoT device that brings automated remote electricity meter reading to rental units—with a one-time installation that requires no electrician and no wall outlet in the panel. Powered by harvesting energy directly from the phase wire, it runs and sends usage to the cloud.',
+      he: 'מכשיר IoT זול יחסית המיועד לבעלי דירות מושכרות, ומאפשר קריאת מוני חשמל אוטומטית מרחוק בהתקנה חד-פעמית ללא חשמלאי וללא שקע בארון החשמל. המערכת קוצרת אנרגיה ישירות מגיד הפאזה ומשדרת את נתוני הצריכה לענן.',
     },
     tags: [
       'ESP32-C3',
@@ -83,22 +83,22 @@ export const projectCards: Project[] = [
         type: 'text',
         title: {
           en: 'The Need: Monthly Tenant Meter Readings',
-          he: 'הצורך: קריאות מונה חודשיות מהשוכר',
+          he: 'הצורך: סוף לבקשות הקריאה החודשיות מהשוכר',
         },
         content: {
-          en: 'Landlords of rented apartments and split housing units typically ask tenants for a manual electricity meter reading every month, which depends on reminders, photos, and manual billing.\n\nThe goal of SmartEC is to automate that reading remotely. It is designed for one-time installation inside a DIN-rail box without hiring an electrician, at a lower parts cost than commercial smart meters or telemetry gateways.',
-          he: 'בעלי דירות מושכרות ויחידות דיור מבקשים מהשוכר מדי חודש לצלם או לשלוח את קריאת מונה החשמל, בתהליך שתלוי בתזכורות ובחיוב ידני.\n\nהמטרה של SmartEC היא לאוטומט את הקריאה מרחוק. המערכת תוכננה להתקנה חד-פעמית על פס DIN ללא חשמלאי, בעלות רכיבים נמוכה מזו של מונים חכמים או שערי טלמטריה מסחריים.',
+          en: 'Landlords of rented apartments and split housing units typically have to ask their tenants for a manual electricity meter reading every month—a routine that depends on reminders, photos, and manual billing.\n\nThe goal of SmartEC was to build a product that removes that burden through automated remote reading. Unlike existing off-the-shelf smart meters or commercial telemetry gateways, SmartEC is designed to be installed inside a DIN-rail box—without hiring an electrician—and at a lower cost than commercial shelf products.',
+          he: 'בעלי דירות מושכרות ויחידות דיור נדרשים מדי חודש לבקש מהשוכר לצלם או לשלוח את קריאת מונה החשמל — תהליך תלוי בתזכורות חוזרות משני הצדדים.\n\nהמטרה של SmartEC היא לחסוך את הצורך הזה באמצעות קריאת מונים אוטומטית מרחוק. בשונה ממוצרי מדף קיימים בשוק שדורשים בעל מקצוע או עלויות גבוהות, המערכת תוכננה כך שכל אחד יוכל להתקין אותה בעצמו בהתקנה חד-פעמית על פס DIN — ללא צורך בחשמלאי ובמחיר זול ביחס לפתרונות המדף.',
         },
       },
       {
         type: 'text',
         title: {
-          en: 'The Engineering Problem: Harvested Power & Metering Accuracy',
-          he: 'הבעיה ההנדסית: אספקת אנרגיה מקצירה ודיוק מדידה',
+          en: 'The Engineering Problem: Autonomous Power & Reliable Accuracy',
+          he: 'הבעיה ההנדסית: אספקת אנרגיה עצמאית ומדידה אמינה ומדויקת',
         },
         content: {
-          en: 'Designing for installation without an electrician creates two engineering problems that standard ESPHome/Wi-Fi readers (which draw 50–80 mA continuously) do not address:\n\n1. Powering the hardware without tapping live mains: the installer must not touch 230 V panel wiring, and Israeli electrical panels rarely have a free outlet, so the system harvests its own energy from inside the panel and operates on a low average current budget.\n2. Metering and transmission accuracy: pulses from the private sub-meter’s internal optocoupler need to be counted without duplicates or missed pulses across deep-sleep wakeups, electromagnetic panel noise, power interruptions, and attenuated Wi-Fi behind metal cabinet doors.',
-          he: 'הדרישה להתקנה ללא חשמלאי מייצרת שתי בעיות הנדסיות שפתרונות Wi-Fi רגילים (שצורכים 50–80mA ברציפות) אינם פותרים:\n\n1. השגת אנרגיה ללא חיבור לרשת החשמל: אסור לחבר את המכשיר ישירות לקווי מתח חי בארון החשמל, ובארון בדרך כלל אין שקע פנוי, ולכן המערכת קוצרת אנרגיה מתוך הארון ועובדת בתקציב זרם ממוצע נמוך.\n2. דיוק מדידה ושידור: יש לספור את פולסי האופטוקופלר הפנימי של המונה הפרטי ללא כפילויות וללא פספוסים, גם מול רעשים אלקטרומגנטיים בלוח, מחזורי Deep Sleep, הפסקות חשמל וקליטת Wi-Fi מוחלשת מאחורי דלת ארון מתכתית.',
+          en: 'Designing for a DIY, electrician-free installation creates two core engineering problems that standard ESPHome/Wi-Fi readers (which draw 50–80 mA continuously) cannot solve:\n\n1. Powering the hardware without tapping live mains: Because the installer must never touch 230 V panel wiring—and Israeli electrical panels rarely have a free outlet—the system has to harvest its own energy non-invasively from inside the panel and survive on low quiescent power.\n2. Reliable, accurate metering and transmission: Every pulse from the private sub-meter’s internal optocoupler must be captured with no false counts and no missed pulses across deep-sleep wakeups, electromagnetic panel noise, power interruptions, and attenuated Wi-Fi behind metal cabinet doors.',
+          he: 'הדרישה להתקנה פשוטה ללא חשמלאי מייצרת שתי בעיות הנדסיות מרכזיות שפתרונות Wi-Fi רגילים (שצורכים 50–80mA ברציפות) לא פותרים:\n\n1. השגת אנרגיה ללא חיבור לרשת החשמל: מכיוון שאסור לחבר את המוצר ישירות לקווי מתח חי בארון החשמל (ובארון גם אין שקע פנוי), המערכת חייבת לקצור אנרגיה באופן לא-פולשני מתוך הארון עצמו ולעבוד במאזן אנרגטי חיובי על סוללה.\n2. מעקב מונה ושידור אמינים ומדויקים: קליטת כל פולס ופולס מהאופטוקופלר הפנימי של המונה הפרטי ללא כפילויות וללא פספוסים — גם מול רעשים אלקטרומגנטיים בלוח, מחזורי Deep Sleep, הפסקות חשמל וקליטת Wi-Fi מוחלשת מאחורי דלת ארון מתכתית.',
         },
       },
       {
@@ -113,8 +113,8 @@ export const projectCards: Project[] = [
           he: 'אתגר 1: שנאי זרם מול שבב MPPT',
         },
         content: {
-          en: 'The energy subsystem pairs a split-core SCT-013-000 current transformer (1:2000 ratio, no internal burden resistor) clamped onto the water-heater phase wire with a TI BQ25570 (CJMCU-25570) harvesting into a 3.7 V, 800 mAh lithium battery. Because the BQ25570 was designed for voltage sources like solar cells, every 16 s it disconnects the load for 256 ms to sample open-circuit voltage (Voc). Unloading a current transformer drives an immediate voltage spike that exceeds the IC’s 5.5 V destruction threshold within seconds (before the CT’s internal ±7.5 V to ±22 V zeners clamp), while the ferrite core saturates above 1.5–2.0 V RMS (Xm ≈ 3,140 Ω at 50 Hz).\n\nThe solution — a front-end stage built for this source:',
-          he: 'לב מערכת האנרגיה מחבר שנאי זרם מתלבש מדגם SCT-013-000 (יחס 1:2000, ללא נגד עומס פנימי) על גיד הפאזה של דוד השמש אל שבב קצירת האנרגיה BQ25570 (מודול CJMCU-25570), הטוען סוללת ליתיום 3.7V בקיבולת 800mAh. הקושי ההנדסי הוא שה-BQ25570 תוכנן למקורות מתח כמו פאנלים סולאריים, ולכן כל 16 שניות הוא מנתק את העומס ל-256ms כדי לדגום את מתח המעגל הפתוח (Voc). ניתוק עומס משנאי זרם מקפיץ מיד את המתח מעבר לסף ההרס של השבב (5.5V) עוד לפני שהזנרים הפנימיים נפתחים (±7.5V עד ±22V), ובמקביל ליבת הפריט נכנסת לרוויה מגנטית מעל 1.5–2.0V RMS (Xm ≈ 3,140 Ω ב-50Hz).\n\nהפתרון — דרגת כניסה שנבנתה למקור הזה:',
+          en: 'The energy subsystem pairs a split-core SCT-013-000 current transformer (1:2000 ratio, no internal burden resistor) clamped onto the water-heater phase wire with a TI BQ25570 (CJMCU-25570) harvesting into a 3.7 V, 800 mAh lithium battery. Because the BQ25570 was designed for voltage sources like solar cells, every 16 s it disconnects the load for 256 ms to sample open-circuit voltage (Voc). Unloading a current transformer drives an immediate voltage spike that exceeds the IC’s 5.5 V destruction threshold within seconds (before the CT’s internal ±7.5 V to ±22 V zeners clamp), while the ferrite core saturates above 1.5–2.0 V RMS (Xm ≈ 3,140 Ω at 50 Hz).\n\nThe solution — a front-end stage:',
+          he: 'לב מערכת האנרגיה מחבר שנאי זרם מתלבש מדגם SCT-013-000 (יחס 1:2000, ללא נגד עומס פנימי) על גיד הפאזה של דוד השמש אל שבב קצירת האנרגיה BQ25570 (מודול CJMCU-25570), הטוען סוללת ליתיום 3.7V בקיבולת 800mAh. הקושי ההנדסי הוא שה-BQ25570 תוכנן למקורות מתח כמו פאנלים סולאריים, ולכן כל 16 שניות הוא מנתק את העומס ל-256ms כדי לדגום את מתח המעגל הפתוח (Voc). ניתוק עומס משנאי זרם מקפיץ מיד את המתח מעבר לסף ההרס של השבב (5.5V) עוד לפני שהזנרים הפנימיים נפתחים (±7.5V עד ±22V), ובמקביל ליבת הפריט נכנסת לרוויה מגנטית מעל 1.5–2.0V RMS (Xm ≈ 3,140 Ω ב-50Hz).\n\nהפתרון לבעיה — דרגת כניסה:',
         },
         bullets: [
           {
@@ -166,12 +166,12 @@ export const projectCards: Project[] = [
       {
         type: 'text',
         title: {
-          en: 'Hurdle 2: Reducing Sleep Current to a Net-Positive Balance',
-          he: 'אתגר 2: הורדת זרם השינה למאזן אנרגטי חיובי',
+          en: 'Hurdle 2: Microamps and Net-Positive Balance',
+          he: 'אתגר 2: המיקרו-אמפרים — לצוד זליגות סמויות',
         },
         content: {
-          en: 'Under a 10–12 A water heater load, the circuit harvests ~1.85–2.05 mA into the battery (~1.9–3.1 mAh per 1–1.5 h daily heating cycle). For net-positive autonomy, total average consumption had to fall well below 100 µA—yet early field runs showed 11–14 mV overnight voltage drops (~1.0–1.3 mA average draw). Isolating subsystems one at a time revealed two quiescent drains.\n\nThe solution — eliminating both quiescent drains:',
-          he: 'כאשר דוד השמש פועל (10–12A), המערכת קוצרת לסוללה ~1.85–2.05mA — כלומר שעה עד שעה וחצי של דוד ביום מכניסות כ-1.9–3.1mAh. כדי לשמור על עודף אנרגטי, הצריכה הממוצעת של המעגל כולו חייבת לרדת מתחת ל-100µA. בניסויי השטח הראשונים נמדדה ירידת מתח לילית של 11–14mV (צריכה ממוצעת של ~1.0–1.3mA) לאחר שבידוד תתי-המערכות גילה שני מקורות צריכת סרק.\n\nהפתרון לבעיה — נטרול שתי הזליגות:',
+          en: 'Under a 10–12 A water heater load, the circuit harvests ~1.85–2.05 mA into the battery (~1.9–3.1 mAh per 1–1.5 h daily heating cycle). For net-positive autonomy, total average consumption had to fall well below 100 µA—yet early field runs showed 11–14 mV overnight voltage drops (~1.0–1.3 mA average draw). Systematic isolation revealed two hidden quiescent drains.\n\nThe solution — eliminating both quiescent drains:',
+          he: 'כאשר דוד השמש פועל (10–12A), המערכת קוצרת לסוללה ~1.85–2.05mA — כלומר שעה עד שעה וחצי של דוד ביום מכניסות כ-1.9–3.1mAh. כדי לשמור על עודף אנרגטי, הצריכה הממוצעת של המעגל כולו חייבת לרדת מתחת ל-100µA. בניסויי השטח הראשונים נמדדה ירידת מתח לילית של 11–14mV (צריכה ממוצעת של ~1.0–1.3mA) לאחר שהתגלו שני מקורות צריכת סרק.\n\nהפתרון לבעיה — נטרול שתי הזליגות:',
         },
         bullets: [
           {
@@ -211,12 +211,12 @@ export const projectCards: Project[] = [
       {
         type: 'text',
         title: {
-          en: 'Hurdle 3: Wi-Fi Transmission, Brownouts & Batch Telemetry',
+          en: 'Hurdle 3: Wi-Fi RF Stability, Brownouts & Batch Telemetry',
           he: 'אתגר 3: יציבות שידור Wi-Fi, מניעת Brownout ואמינות נתונים',
         },
         content: {
-          en: 'Waking from deep sleep into Wi-Fi transmission drives sharp 150–250 mA current pulses that initially triggered brownout resets. Overnight logs also exposed missing early-morning samples (04:00–07:00).\n\nThe solution — changes in both hardware and firmware:',
-          he: 'במעבר משינה עמוקה לשידור Wi-Fi, צריכת ה-ESP32-C3 קופצת ממיקרו-אמפרים לפולסים חדים של 150–250mA שגרמו בתחילה לאתחולי נפילת מתח (Brownout). בנוסף, מדידות לילה גילו אובדן דגימות בשעות הקרות לפנות בוקר (04:00–07:00).\n\nהפתרון — שינויים בחומרה ובקושחה:',
+          en: 'Waking from deep sleep into Wi-Fi transmission drives sharp 150–250 mA current pulses that initially triggered brownout resets. Overnight logs also exposed missing early-morning samples (04:00–07:00).\n\nThe solution — combined hardware & firmware hardening:',
+          he: 'במעבר משינה עמוקה לשידור Wi-Fi, צריכת ה-ESP32-C3 קופצת ממיקרו-אמפרים לפולסים חדים של 150–250mA שגרמו בתחילה לאתחולי נפילת מתח (Brownout). בנוסף, מדידות לילה גילו אובדן דגימות בשעות הקרות לפנות בוקר (04:00–07:00).\n\nהפתרון לבעיה — שילוב חומרה וקושחה יחד:',
         },
         bullets: [
           {
@@ -235,8 +235,8 @@ export const projectCards: Project[] = [
               he: 'פתרון 2 — אגירת RTC ל-24 שעות ושידור מרוכז ל-ThingsBoard',
             },
             text: {
-              en: 'Silent MQTT drops were addressed by expanding PubSubClient’s buffer to 8 KB, flushing client.loop(), and disconnecting before sleep. Waking hourly for <10 ms with Wi-Fi OFF to log NTP-timestamped HourlyRecord structs in RTC_DATA_ATTR—then transmitting every 24 hours to a self-hosted ThingsBoard VM—reduces Wi-Fi energy by up to ~95% compared with hourly transmission and keeps records buffered during outages.',
-              he: 'נפילות שקטות של חבילות MQTT טופלו ע"י הגדלת חוצץ PubSubClient ל-8KB, קריאות client.loop() וניתוק יזום לפני שינה. הבקר מתעורר מדי שעה עם רדיו כבוי לפחות מ-10ms לשמירת דגימות ב-RTC_DATA_ATTR עם חותמת זמן NTP, ומשדר מרוכז כל 24 שעות אל שרת ThingsBoard עצמאי — מה שמפחית את אנרגיית ה-Wi-Fi בעד כ-95% לעומת שידור שעתי ושומר את הרשומות בחוצץ בזמן ניתוקי רשת.',
+              en: 'Addressed silent MQTT drops by expanding PubSubClient’s buffer to 8 KB, flushing client.loop(), and disconnecting cleanly before sleep. Waking hourly for <10 ms with Wi-Fi OFF to log NTP-timestamped HourlyRecord structs in RTC_DATA_ATTR—then transmitting every 24 hours to a self-hosted ThingsBoard VM—cuts up to 95% of Wi-Fi energy and helps prevent data loss during outages.',
+              he: 'טופלו נפילות שקטות של חבילות MQTT ע"י הגדלת חוצץ PubSubClient ל-8KB, קריאות client.loop() וניתוק יזום לפני שינה. הבקר מתעורר מדי שעה עם רדיו כבוי לפחות מ-10ms לשמירת דגימות ב-RTC_DATA_ATTR עם חותמת זמן NTP, ומשדר מרוכז כל 24 שעות אל שרת ThingsBoard עצמאי בענן — מה שחוסך עד 95% מאנרגיית ה-Wi-Fi ומסייע למנוע אובדן מידע בניתוקי רשת.',
             },
           },
         ],
@@ -256,7 +256,7 @@ export const projectCards: Project[] = [
       {
         type: 'steps',
         title: {
-          en: 'From Prototype to PCB & System Architecture',
+          en: 'From Prototype to PCB & Architecture',
           he: 'מאב-טיפוס ל-PCB וארכיטקטורת המערכת',
         },
         steps: [
@@ -333,8 +333,8 @@ export const projectCards: Project[] = [
           he: 'מפרט טכני ותוצאות אימות בשטח',
         },
         description: {
-          en: '24-hour field trials showed a net-positive energy balance in the tested conditions—1 to 1.5 hours of daily water heater usage covered the 24-hour system budget, with a measured net battery gain of +2 mV/day or more.',
-          he: 'ניסויי שטח לאורך מחזורי יממה הראו מאזן אנרגטי חיובי בתנאים שנבדקו — שעה עד שעה וחצי של הפעלת דוד ביום כיסו את צריכת היממה, עם עלייה נטו מדודה של מתח הסוללה (+2mV ומעלה ליממה).',
+          en: '24-hour field trials showed a net-positive energy balance—1 to 1.5 hours of daily water heater usage covers the entire 24-hour system budget and yields a net battery gain of +2 mV/day or more.',
+          he: 'ניסויי שטח לאורך מחזורי יממה שלמים הראו שהמערכת מתייצבת על מאזן אנרגטי חיובי (Net Positive) — שעה עד שעה וחצי של הפעלת דוד שמש ביום מכסות את צריכת היממה כולה ומייצרות עלייה נטו של מתח הסוללה (+2mV ומעלה ליממה).',
         },
         rows: [
           {
@@ -390,7 +390,7 @@ export const projectCards: Project[] = [
             label: { en: 'Hardware & Enclosure', he: 'תכנון חומרה ומארז' },
             value: {
               en: 'Custom 2-layer EasyEDA Pro PCB with RF Keepout & RC pulse filter, built for DIN-rail enclosure',
-              he: 'PCB דו-שכבתי ייעודי ב-EasyEDA Pro עם אזור Keepout ל-RF ומסנן RC לפולסים, בקופסה לפס DIN',
+              he: 'PCB דו-שכבתי ב-EasyEDA Pro עם אזור Keepout ל-RF ומסנן RC לפולסים, בקופסה לפס DIN',
             },
           },
         ],
@@ -439,12 +439,12 @@ export const projectCards: Project[] = [
       he: 'מערכת בית חכם: Raspberry Pi ו-ESP32',
     },
     description: {
-      en: 'Home Assistant setup on a Raspberry Pi (HAOS) with ESP32-C3 nodes over MQTT. Adds control to non-IoT appliances: Shabbat automation for the refrigerator via Jewish Calendar with phone alerts, plus in-progress IR ceiling fan control.',
-      he: 'מערכת Home Assistant על Raspberry Pi (HAOS) עם בקרי ESP32-C3 בתקשורת MQTT. מוסיפה שליטה למכשירי חשמל רגילים: אוטומציית שבת למקרר מבוססת Jewish Calendar עם התראות לטלפון, ושליטת IR למאוורר תקרה בפיתוח.',
+      en: 'Smart-home setup built on a Raspberry Pi (HAOS) hub and ESP32-C3 nodes over MQTT. Retrofits legacy non-IoT appliances—Shabbat automation for the refrigerator via Jewish Calendar with phone alerts, plus in-progress IR ceiling fan control.',
+      he: 'מערכת בית חכם המבוססת על רכזת Raspberry Pi (HAOS) ובקרי ESP32-C3 בתקשורת MQTT. מחברת מכשירי חשמל רגילים לשליטה חכמה, אוטומציית שבת מבוססת Jewish Calendar והתראות לטלפון — כולל מקרר מחובר ושליטת IR למאוורר תקרה בפיתוח.',
     },
     pageDescription: {
-      en: 'A Home Assistant setup on a Raspberry Pi running Home Assistant OS (HAOS), with ESP32-C3 controllers. It adds control, mobile notifications, and automated Jewish Calendar Shabbat scheduling to appliances that lack built-in IoT support.',
-      he: 'מערכת Home Assistant על Raspberry Pi עם Home Assistant OS (HAOS) ובקרי ESP32-C3. הפרויקט מוסיף שליטה, התראות לטלפון ואוטומציית מצב שבת למכשירי חשמל ביתיים שאינם תומכים ב-IoT מהמפעל.',
+      en: 'A smart-home setup centered around a Raspberry Pi running Home Assistant OS (HAOS) and ESP32-C3 controllers. It brings control, mobile notifications, and automated Jewish Calendar Shabbat scheduling to everyday appliances that lack built-in IoT support.',
+      he: 'מערכת בית חכם שבמרכזה רכזת Raspberry Pi עם Home Assistant OS (HAOS) ובקרי ESP32-C3. הפרויקט מחבר מכשירי חשמל ביתיים שאינם תומכים ב-IoT מהמפעל לשליטה, התראות לטלפון ואוטומציית מצב שבת אוטומטית.',
     },
     tags: [
       'RASPBERRY PI (HAOS)',
@@ -464,8 +464,8 @@ export const projectCards: Project[] = [
           he: 'הצורך: הפיכת מכשירי חשמל רגילים לחכמים ואוטומציית שבת',
         },
         content: {
-          en: 'Most standard household appliances—refrigerators, water dispensers, ceiling fans, and washing machines—ship without native IoT connectivity or automated Shabbat-mode scheduling. Replacing working appliances with smart models is expensive and unnecessary.\n\nThe goal of this project is to retrofit existing non-IoT appliances with low-cost ESP32-C3 controllers managed from a Raspberry Pi hub, enabling automated Jewish Calendar Shabbat transitions, remote control, and mobile alerts without replacing the appliances.',
-          he: 'רוב מכשירי החשמל הביתיים — מקררים, ברי מים, מאווררי תקרה ומכונות כביסה — מגיעים מהמפעל ללא תמיכה ב-IoT או באוטומציית מצב שבת, והחלפת מכשירים תקינים בדגמים חכמים יקרה ומיותרת.\n\nמטרת הפרויקט היא לחבר את המכשירים הקיימים באמצעות בקרי ESP32-C3 זולים המנוהלים מרכזת Raspberry Pi — כדי לאפשר מעבר אוטומטי למצב שבת לפי לוח השנה העברי, שליטה מרחוק והתראות לטלפון.',
+          en: 'Most standard household appliances—refrigerators, water dispensers, ceiling fans, and washing machines—ship without native IoT connectivity or automated Shabbat-mode scheduling. Replacing working appliances with smart models is expensive and unnecessary.\n\nThe goal of this project is to retrofit existing non-IoT appliances with low-cost ESP32-C3 controllers managed from a single local hub on a Raspberry Pi, enabling automated Jewish Calendar Shabbat transitions, remote control, and mobile alerts without replacing the appliances.',
+          he: 'רוב מכשירי החשמל הביתיים — מקררים, ברי מים, מאווררי תקרה ומכונות כביסה — מגיעים מהמפעל ללא תמיכה ב-IoT או באוטומציית מצב שבת, והחלפת מכשירים תקינים בדגמים חכמים יקרה ומיותרת.\n\nמטרת הפרויקט היא לחבר את המכשירים הקיימים באמצעות בקרי ESP32-C3 זולים המנוהלים מרכזת ביתית מקומית על גבי Raspberry Pi — כדי לאפשר מעבר אוטומטי למצב שבת לפי לוח השנה העברי, שליטה מרחוק והתראות לטלפון.',
         },
       },
       {
@@ -475,8 +475,8 @@ export const projectCards: Project[] = [
           he: 'ארכיטקטורת הרכזת והקושחה: HAOS, גילוי אוטומטי ו-OTA',
         },
         content: {
-          en: 'A Raspberry Pi runs Home Assistant OS (HAOS) and the MQTT broker, firing Jewish Calendar automations around candle-lighting and Havdalah and pushing status notifications to the phone. The controllers share a PlatformIO codebase (common/config.h and common/ota.h) with two main capabilities:',
-          he: 'ה-Raspberry Pi מריץ Home Assistant OS (HAOS) ואת שרת ה-MQTT, מפעיל אוטומציות דרך אינטגרציית Jewish Calendar ושולח התראות Push לטלפון. הבקרים חולקים קוד PlatformIO משותף (common/config.h ו-common/ota.h) עם שתי יכולות עיקריות:',
+          en: 'A Raspberry Pi running Home Assistant OS (HAOS) serves as the local hub and MQTT broker—firing Jewish Calendar automations around candle-lighting and Havdalah and pushing status notifications directly to the phone. On the edge, all controllers share a PlatformIO codebase (common/config.h and common/ota.h) built around two core capabilities:',
+          he: 'הרכזת היא Raspberry Pi המריץ Home Assistant OS (HAOS) ושרת MQTT מקומי, המפעיל אוטומציות דרך אינטגרציית Jewish Calendar ושולח התראות Push לטלפון. בצד הקצה, כל הבקרים חולקים תשתית PlatformIO משותפת (common/config.h ו-common/ota.h) המבוססת על שני עקרונות:',
         },
         bullets: [
           {
@@ -518,8 +518,8 @@ export const projectCards: Project[] = [
         steps: [
           {
             title: {
-              en: 'Refrigerator Shabbat Controller — In Use (kitchen_controller)',
-              he: 'בקר מקרר למצב שבת — בשימוש (kitchen_controller)',
+              en: 'Refrigerator Shabbat Controller — Connected (kitchen_controller)',
+              he: 'בקר מקרר למצב שבת — מחובר (kitchen_controller)',
             },
             description: {
               en: 'Connected in series to the refrigerator’s door-switch circuit through a galvanically isolated optocoupler on GPIO 5 (HIGH conducts on weekdays; LOW disconnects the circuit for Shabbat so opening the door does not trigger lights/electronics). The firmware also integrates non-blocking 5.5 s parallel button-press logic (GPIO 4) for a water dispenser synced on the shared smartHome/shabbat/set channel.',
@@ -710,8 +710,8 @@ export const projectCards: Project[] = [
       he: 'מעקב הוצאות אוטומטי מ-Apple Pay',
     },
     description: {
-      en: 'An automation that logs Apple Pay transactions to Google Sheets and organizes them into a monthly summary.',
-      he: 'אוטומציה המתעדת עסקאות Apple Pay ב-Google Sheets ומארגנת אותן בסיכום חודשי.',
+      en: 'A financial tracking system that automatically captures Apple Pay transactions, processes the data, and organizes it into a monthly budget dashboard.',
+      he: 'מערכת מעקב פיננסי הלוכדת אוטומטית עסקאות Apple Pay, מעבדת את הנתונים ומארגנת אותם בלוח בקרה חודשי.',
     },
     tags: ['IOS SHORTCUTS', 'MAKE', 'GOOGLE SHEETS API'],
     icon: Code,
@@ -730,8 +730,8 @@ export const projectCards: Project[] = [
         type: 'text',
         title: { en: 'The Solution', he: 'הפתרון' },
         content: {
-          en: 'I built an automation using iOS Shortcuts, Make and Google Sheets. Every time a transaction is made using Apple Pay, it captures the vendor, amount, and date, categorizes the expense, and logs it into a tracking sheet.\n\n15 families use this automation to track their monthly expenses.',
-          he: 'בניתי אוטומציה באמצעות iOS Shortcuts, Make ו-Google Sheets. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, היא לוכדת את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה בגיליון המעקב.\n\n15 משפחות משתמשות באוטומציה כדי לעקוב אחרי ההוצאות החודשיות שלהן.',
+          en: 'I built an automation that runs in the background. Every time a transaction is made using Apple Pay, the system automatically captures the vendor, amount, and date, categorizes the expense, and logs it directly into a tracking sheet.\n\n15 families use this automation to track their monthly expenses.',
+          he: 'בניתי אוטומציה הפועלת ברקע. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, המערכת לוכדת אוטומטית את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה ישירות בגיליון המעקב.\n\n15 משפחות משתמשות באוטומציה כדי לעקוב אחרי ההוצאות החודשיות שלהן.',
         },
       },
       {
@@ -767,8 +767,8 @@ export const projectCards: Project[] = [
           {
             title: { en: 'Storage & Analytics', he: 'שמירה וניתוח נתונים' },
             description: {
-              en: 'The structured data is pushed via API to a Google Sheet, updating the monthly summary and calculation formulas.',
-              he: 'הנתונים המובנים נשלחים באמצעות API אל Google Sheets ומעדכנים את הסיכום החודשי ונוסחאות החישוב.',
+              en: 'The structured data is pushed via API to a Google Sheet, updating monthly budget graphs and calculation formulas.',
+              he: 'הנתונים המובנים נשלחים באמצעות API אל Google Sheets, ומעדכנים את גרפי התקציב החודשיים ונוסחאות החישוב.',
             },
           },
         ],
@@ -807,8 +807,8 @@ export const projectCards: Project[] = [
       he: 'התנסות לימודית בלוגיקה ספרתית ובהתעסקות ישירה עם חומרה — לא מוצר שלם, אלא בנייה על מטריצה עם שערים לוגיים ודלגלגי D לצורך תרגול טבלאות מצבים, משוואות עירור וחיווט פיזי.',
     },
     pageDescription: {
-      en: 'This is not a full or real-world product, but a hands-on learning exercise built to practice digital logic and gain experience working directly with hardware. On a breadboard, I wired a simple code-lock circuit from discrete logic gate ICs and D Flip-Flops to test state tables and excitation equations in a physical circuit, using an Arduino only as a 5V power supply and a basic clock pulse trigger.',
-      he: 'זהו אינו פרויקט יישומי או מוצר שלם, אלא התנסות לימודית שנועדה לתרגל לוגיקה ספרתית ולרכוש ניסיון בהתעסקות ישירה עם חומרה. על גבי מטריצה (Breadboard) נבנה מעגל פשוט של מנעול קוד בעזרת שערים לוגיים ודלגלגי D, כדי לבדוק בפועל איך טבלאות מצבים ומשוואות עירור עובדות בחיווט פיזי — כשה-Arduino משמש רק כספק מתח 5V וכמחולל שעון בסיסי.',
+      en: 'This is not a full or real-world product, but a hands-on learning exercise built to practice digital logic and gain experience working directly with hardware. On a breadboard, I wired a simple code-lock circuit from discrete logic gate ICs and D Flip-Flops to see state tables and excitation equations work physically, using an Arduino only as a 5V power supply and a basic clock pulse trigger.',
+      he: 'זהו אינו פרויקט יישומי או מוצר שלם, אלא התנסות לימודית שנועדה לתרגל לוגיקה ספרתית ולרכוש ניסיון בהתעסקות ישירה עם חומרה. על גבי מטריצה (Breadboard) נבנה מעגל פשוט של מנעול קוד בעזרת שערים לוגיים ודלגלגי D, כדי לחוות בפועל איך טבלאות מצבים ומשוואות עירור עובדות בחיווט פיזי — כשה-Arduino משמש רק כספק מתח 5V וכמחולל שעון בסיסי.',
     },
     tags: [{ en: 'DIGITAL LOGIC', he: 'לוגיקה ספרתית' }, 'FSM', 'BREADBOARD', 'ARDUINO'],
     icon: Lock,
@@ -819,8 +819,8 @@ export const projectCards: Project[] = [
         type: 'text',
         title: { en: 'The Objective: Experimentation & Learning', he: 'מטרת ההתנסות והלמידה' },
         content: {
-          en: 'The purpose of this build was learning digital logic and gaining hands-on experience with physical hardware, not creating a finished device. Starting from theory on paper (state tables and excitation equations for a synchronous Finite State Machine), I wired a circuit on a breadboard using discrete logic gates and D Flip-Flops, troubleshooting physical connections and signal timing instead of implementing the logic in software.',
-          he: 'מטרת הפרויקט הייתה התנסות בלוגיקה ספרתית ורכישת ניסיון בהתעסקות פיזית עם חומרה — ולא בניית מוצר שלם או יישומי. רציתי לקחת את התיאוריה מהמחברת (טבלאות מצבים ומשוואות עירור של מכונת מצבים סינכרונית) ולהתנסות בחיווט מעגל על מטריצה עם רכיבי שערים לוגיים ודלגלגי D, כולל התמודדות עם מגעים, חוטים ותזמון במקום לממש את הלוגיקה בקוד.',
+          en: 'The purpose of this build was learning digital logic and gaining hands-on experience working with physical hardware—not creating a finished or practical device. Starting from theory on paper (state tables and excitation equations for a synchronous Finite State Machine), I wanted to experience wiring a real circuit on a breadboard using discrete logic gates and D Flip-Flops, troubleshooting physical connections and signal timing instead of implementing the logic in software.',
+          he: 'מטרת הפרויקט הייתה התנסות בלוגיקה ספרתית ורכישת ניסיון בהתעסקות פיזית עם חומרה — ולא בניית מוצר שלם או יישומי. רציתי לקחת את התיאוריה מהמחברת (טבלאות מצבים ומשוואות עירור של מכונת מצבים סינכרונית) ולהתנסות בחיווט מעגל אמיתי על מטריצה עם רכיבי שערים לוגיים ודלגלגי D, כולל התמודדות עם מגעים, חוטים ותזמון במקום לממש את הלוגיקה בקוד.',
         },
       },
       {
