@@ -113,8 +113,8 @@ export const siteContent = {
       he: 'סטודנט לתואר ראשון (B.Sc.) בהנדסת חשמל ואלקטרוניקה',
     },
     bio: {
-      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University, focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32, Raspberry Pi), energy harvesting, and sensor integration. I am currently seeking a student engineering position (available 2–3 days a week) to contribute my practical skills within a dynamic R&D team.',
-      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל, המתמקד בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסה (זמינות של 2–3 ימים בשבוע) כדי לתרום מכישוריי במסגרת צוות מו״פ דינמי.',
+      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University, focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32, Raspberry Pi), energy harvesting, and sensor integration. I am currently seeking a student engineering position (available 2–3 days a week) to contribute my practical skills.',
+      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל, המתמקד בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסה (זמינות של 2–3 ימים בשבוע) כדי לתרום מכישוריי.',
     },
     location: {
       en: 'Israel',
@@ -158,8 +158,8 @@ export const siteContent = {
       he: 'פרויקטים אקדמיים ואישיים',
     },
     heading: {
-      en: 'Demonstrations of Competency',
-      he: 'פרויקטים נבחרים והוכחת יכולת',
+      en: 'Selected Projects',
+      he: 'פרויקטים נבחרים',
     },
   },
   projectDetail: {
@@ -190,8 +190,8 @@ export const siteContent = {
       he: 'קורות חיים / יצירת קשר',
     },
     heading: {
-      en: "Let's build something at the hardware–software boundary",
-      he: 'בואו נבנה יחד משהו על התפר שבין חומרה לתוכנה',
+      en: 'Hardware, Embedded Systems & Software',
+      he: 'חומרה, מערכות משובצות ותוכנה',
     },
     bio: {
       en: "I'm actively seeking a student or junior engineering position. Reach out and I'll respond promptly — I'd be glad to share code, schematics, and project write-ups.",

@@ -64,8 +64,8 @@ export const projectCards: Project[] = [
       he: 'מערכת IoT זולה יחסית להתקנה חד-פעמית על פס DIN עבור בעלי יחידות דיור מושכרות — ללא חשמלאי וללא שקע בארון החשמל. קוצרת אנרגיה משנאי זרם על קו הדוד (SCT-013-000 + BQ25570) לסוללת 800mAh, קוראת פולסים מהאופטוקופלר של המונה, וצורכת 45–60 µA בשינה.',
     },
     pageDescription: {
-      en: 'An autonomous, low-cost IoT device that brings automated remote electricity meter reading to rental units—with a one-time installation that requires no electrician and no wall outlet in the panel. Powered by harvesting energy directly from the phase wire, it runs maintenance-free and streams usage straight to the cloud.',
-      he: 'מכשיר IoT עצמאי וזול יחסית המיועד לבעלי דירות מושכרות, ומאפשר קריאת מוני חשמל אוטומטית מרחוק בהתקנה חד-פעמית ללא חשמלאי וללא שקע בארון החשמל. המערכת קוצרת אנרגיה ישירות מגיד הפאזה, פועלת לאורך זמן ללא תחזוקה ומשדרת את נתוני הצריכה ישירות לענן.',
+      en: 'An autonomous, low-cost IoT device that brings automated remote electricity meter reading to rental units—with a one-time installation that requires no electrician and no wall outlet in the panel. Powered by harvesting energy directly from the phase wire, the system requires minimal maintenance and uploads usage data to the cloud.',
+      he: 'מכשיר IoT עצמאי וזול יחסית המיועד לבעלי דירות מושכרות, ומאפשר קריאת מוני חשמל אוטומטית מרחוק בהתקנה חד-פעמית ללא חשמלאי וללא שקע בארון החשמל. המערכת קוצרת אנרגיה ישירות מגיד הפאזה, דורשת תחזוקה מינימלית ומשדרת את נתוני הצריכה ישירות לענן.',
     },
     tags: [
       'ESP32-C3',
@@ -86,19 +86,19 @@ export const projectCards: Project[] = [
           he: 'הצורך: סוף לבקשות הקריאה החודשיות מהשוכר',
         },
         content: {
-          en: 'Landlords of rented apartments and split housing units typically have to ask their tenants for a manual electricity meter reading every single month—a tedious, friction-filled routine that depends on reminders, photos, and manual billing.\n\nThe goal of SmartEC was to build a product that removes that burden completely through automated remote reading. Unlike existing off-the-shelf smart meters or commercial telemetry gateways, SmartEC is designed so anyone can install it in minutes inside a DIN-rail box—without hiring an electrician—and at a fraction of the cost of commercial shelf products.',
-          he: 'בעלי דירות מושכרות ויחידות דיור נדרשים מדי חודש לבקש מהשוכר לצלם או לשלוח את קריאת מונה החשמל — תהליך מתיש, מסורבל ותלוי בתזכורות חוזרות משני הצדדים.\n\nהמטרה של SmartEC היא לחסוך לחלוטין את הצורך הזה באמצעות קריאת מונים אוטומטית מרחוק. בשונה ממוצרי מדף קיימים בשוק שדורשים בעל מקצוע או עלויות גבוהות, המערכת תוכננה כך שכל אחד יוכל להתקין אותה בעצמו בהתקנה חד-פעמית על פס DIN — ללא צורך בחשמלאי ובמחיר זול משמעותית ביחס לפתרונות המדף.',
+          en: 'Landlords of rented apartments and split housing units typically have to ask their tenants for a manual electricity meter reading every single month—a tedious, friction-filled routine that depends on reminders, photos, and manual billing.\n\nThe goal of SmartEC was to build a product that removes that burden completely through automated remote reading. Unlike existing off-the-shelf smart meters or commercial telemetry gateways, SmartEC is designed so anyone can install it in minutes inside a DIN-rail box—without hiring an electrician—and at a lower cost than commercial off-the-shelf products.',
+          he: 'בעלי דירות מושכרות ויחידות דיור נדרשים מדי חודש לבקש מהשוכר לצלם או לשלוח את קריאת מונה החשמל — תהליך מתיש, מסורבל ותלוי בתזכורות חוזרות משני הצדדים.\n\nהמטרה של SmartEC היא לחסוך לחלוטין את הצורך הזה באמצעות קריאת מונים אוטומטית מרחוק. בשונה ממוצרי מדף קיימים בשוק שדורשים בעל מקצוע או עלויות גבוהות, המערכת תוכננה כך שכל אחד יוכל להתקין אותה בעצמו בהתקנה חד-פעמית על פס DIN — ללא צורך בחשמלאי ובעלות נמוכה מזו של פתרונות המדף.',
         },
       },
       {
         type: 'text',
         title: {
-          en: 'The Engineering Problem: Autonomous Power & Bulletproof Accuracy',
+          en: 'The Engineering Problem: Self-Powered Operation & Reliable Pulse Counting',
           he: 'הבעיה ההנדסית: אספקת אנרגיה עצמאית ומדידה אמינה ומדויקת',
         },
         content: {
-          en: 'Designing for a DIY, electrician-free installation creates two core engineering problems that standard ESPHome/Wi-Fi readers (which draw 50–80 mA continuously) cannot solve:\n\n1. Powering the hardware without tapping live mains: Because the installer must never touch 230 V panel wiring—and Israeli electrical panels rarely have a free outlet—the system has to harvest its own energy non-invasively from inside the panel and survive on ultra-low quiescent power.\n2. Ultra-reliable, accurate metering and transmission: Every pulse from the private sub-meter’s internal optocoupler must be captured with zero false counts and zero missed pulses across deep-sleep wakeups, electromagnetic panel noise, power interruptions, and attenuated Wi-Fi behind metal cabinet doors.',
-          he: 'הדרישה להתקנה פשוטה ללא חשמלאי מייצרת שתי בעיות הנדסיות מרכזיות שפתרונות Wi-Fi רגילים (שצורכים 50–80mA ברציפות) לא פותרים:\n\n1. השגת אנרגיה ללא חיבור לרשת החשמל: מכיוון שאסור לחבר את המוצר ישירות לקווי מתח חי בארון החשמל (ובארון גם אין שקע פנוי), המערכת חייבת לקצור אנרגיה באופן לא-פולשני מתוך הארון עצמו ולעבוד במאזן אנרגטי חיובי על סוללה.\n2. מעקב מונה ושידור אמינים ומדויקים ביותר: קליטת כל פולס ופולס מהאופטוקופלר הפנימי של המונה הפרטי ללא כפילויות וללא פספוסים — גם מול רעשים אלקטרומגנטיים בלוח, מחזורי Deep Sleep, הפסקות חשמל וקליטת Wi-Fi מוחלשת מאחורי דלת ארון מתכתית.',
+          en: 'Designing for a DIY, electrician-free installation creates two core engineering problems that standard ESPHome/Wi-Fi readers (which draw 50–80 mA continuously) cannot solve:\n\n1. Powering the hardware without tapping live mains: Because the installer must never touch 230 V panel wiring—and Israeli electrical panels rarely have a free outlet—the system has to harvest its own energy non-invasively from inside the panel and operate with a sleep current in the tens of µA.\n2. Reliable metering and transmission: Every pulse from the private sub-meter’s internal optocoupler must be counted without false counts or missed pulses, despite deep-sleep wakeups, electromagnetic panel noise, power interruptions, and attenuated Wi-Fi behind metal cabinet doors.',
+          he: 'הדרישה להתקנה פשוטה ללא חשמלאי מייצרת שתי בעיות הנדסיות מרכזיות שפתרונות Wi-Fi רגילים (שצורכים 50–80mA ברציפות) לא פותרים:\n\n1. השגת אנרגיה ללא חיבור לרשת החשמל: מכיוון שאסור לחבר את המוצר ישירות לקווי מתח חי בארון החשמל (ובארון גם אין שקע פנוי), המערכת חייבת לקצור אנרגיה באופן לא-פולשני מתוך הארון עצמו ולעבוד במאזן אנרגטי חיובי על סוללה.\n2. ספירת פולסים ושידור אמינים: קליטת כל פולס ופולס מהאופטוקופלר הפנימי של המונה הפרטי ללא כפילויות וללא פספוסים — גם מול רעשים אלקטרומגנטיים בלוח, מחזורי Deep Sleep, הפסקות חשמל וקליטת Wi-Fi מוחלשת מאחורי דלת ארון מתכתית.',
         },
       },
       {
@@ -110,7 +110,7 @@ export const projectCards: Project[] = [
         type: 'text',
         title: {
           en: 'Hurdle 1: Current Source (CT) vs. Voltage-Source MPPT (BQ25570)',
-          he: 'אתגר 1: התנגשות פיזיקלית — שנאי זרם מול שבב MPPT',
+          he: 'אתגר 1: שנאי זרם (מקור זרם) מול שבב MPPT המיועד למקורות מתח',
         },
         content: {
           en: 'The energy subsystem pairs a split-core SCT-013-000 current transformer (1:2000 ratio, no internal burden resistor) clamped onto the water-heater phase wire with a TI BQ25570 (CJMCU-25570) harvesting into a 3.7 V, 800 mAh lithium battery. Because the BQ25570 was designed for voltage sources like solar cells, every 16 s it disconnects the load for 256 ms to sample open-circuit voltage (Voc). Unloading a current transformer drives an immediate voltage spike that exceeds the IC’s 5.5 V destruction threshold within seconds (before the CT’s internal ±7.5 V to ±22 V zeners clamp), while the ferrite core saturates above 1.5–2.0 V RMS (Xm ≈ 3,140 Ω at 50 Hz).\n\nThe solution — a custom-designed front-end stage:',
@@ -129,12 +129,12 @@ export const projectCards: Project[] = [
           },
           {
             title: {
-              en: 'Solution 2 — Dual-Purpose Voltage Clamping & MPPT Lock',
-              he: 'פתרון 2 — קטימת מתח, נעילת MPPT ויעילות כפולה עם נורת הלד',
+              en: 'Solution 2 — LED Voltage Clamp & Operation Indicator',
+              he: 'פתרון 2 — קטימת מתח באמצעות LED וחיווי פעולה',
             },
             text: {
-              en: 'Two DB107 silicon bridges wired in series forward-biased alongside a red LED and 47 µF smoothing capacitor clamp voltage cleanly around 2.4–2.5 V. Since CJMCU-25570 is fixed at 80% MPPT, this protects the IC from overvoltage and locks operating voltage at ~1.9–2.0 V right before core saturation. Using the LED achieves double efficiency: it acts directly as part of the voltage-clamping diode path while simultaneously serving as a live visual indicator that the harvesting/charging circuit is active.',
-              he: 'שני גשרי יישור סיליקון (DB107) חוברו בטור בקוטביות קדמית לצד נורת LED אדומה וקבל החלקה של 47µF ליצירת קטימה מדויקת סביב 2.4–2.5V. מכיוון שמודול CJMCU-25570 מכויל קבוע ל-80% MPPT, הקטימה מגנה על השבב משריפה ונועלת את מתח העבודה סביב 1.9–2.0V — בדיוק בנקודת ההספק המקסימלי לפני רוויית הליבה. שילוב נורת הלד מעניק יעילות כפולה: היא משמשת גם כדיודה קוטמת מתח במעגל ההגנה, וגם כחיווי ויזואלי מיידי לכך שמעגל הטעינה נמצא בפעולה.',
+              en: 'A red LED is connected in parallel with two series, forward-biased DB107 silicon bridges, followed by a 47 µF smoothing capacitor. The LED clamps the rectified voltage at ~1.9 V, a level suited to the CT’s operating range below core saturation, and protects the BQ25570 input from overvoltage. Every 16 s, when the BQ25570 disconnects its input for 256 ms to sample Voc, the voltage rises to the clamp level and the LED flashes briefly. This side effect of the clamping is used as a visual indication that the circuit is operating.',
+              he: 'נורת LED אדומה מחוברת במקביל לשני גשרי יישור סיליקון (DB107) המחוברים בטור בקוטביות קדמית, ולאחריהם קבל החלקה של 47µF. הלד קוטם את המתח המיושר ב-~1.9V — רמה המתאימה לתחום העבודה של השנאי מתחת לרוויית הליבה — ומגן על כניסת ה-BQ25570 ממתח יתר. כל 16 שניות, כאשר ה-BQ25570 מנתק את הכניסה ל-256ms לדגימת Voc, המתח עולה לרמת הקטימה והלד מהבהב לרגע. תופעת לוואי זו של קטימת המתח משמשת כחיווי ויזואלי לכך שהמעגל פועל.',
             },
           },
         ],
@@ -166,12 +166,12 @@ export const projectCards: Project[] = [
       {
         type: 'text',
         title: {
-          en: 'Hurdle 2: Hunting Microamps to Reach Net-Positive Balance',
-          he: 'אתגר 2: המלחמה על המיקרו-אמפרים — לצוד זליגות סמויות',
+          en: 'Hurdle 2: Reducing Sleep Current to Reach a Positive Energy Balance',
+          he: 'אתגר 2: הורדת זרם השינה להשגת מאזן אנרגטי חיובי',
         },
         content: {
-          en: 'Under a 10–12 A water heater load, the circuit harvests ~1.85–2.05 mA into the battery (~2.5–3.0 mAh per 1–1.5 h daily heating cycle). For net-positive autonomy, total average consumption had to fall well below 100 µA—yet early field runs showed 11–14 mV overnight voltage drops (~1.0–1.3 mA average draw). Systematic isolation revealed two hidden quiescent drains.\n\nThe solution — eliminating both quiescent drains:',
-          he: 'כאשר דוד השמש פועל (10–12A), המערכת קוצרת לסוללה ~1.85–2.05mA — כלומר שעה עד שעה וחצי של דוד ביום מכניסות כ-2.5–3.0mAh. כדי לשמור על עודף אנרגטי, הצריכה הממוצעת של המעגל כולו חייבת לרדת מתחת ל-100µA. בניסויי השטח הראשונים נמדדה ירידת מתח לילית של 11–14mV (צריכה ממוצעת של ~1.0–1.3mA) לאחר שהתגלו שני "גנבי אנרגיה" שקטים.\n\nהפתרון לבעיה — נטרול שתי הזליגות:',
+          en: 'Under a 10–12 A water heater load, the circuit harvests ~1.85–2.05 mA into the battery (~2.5–3.0 mAh per 1–1.5 h daily heating cycle). For net-positive autonomy, total average consumption had to fall well below 100 µA—yet early field runs showed 11–14 mV overnight voltage drops (~1.0–1.3 mA average draw). Isolating the circuit blocks one at a time identified two sources of quiescent current.\n\nThe solution — eliminating both quiescent drains:',
+          he: 'כאשר דוד השמש פועל (10–12A), המערכת קוצרת לסוללה ~1.85–2.05mA — כלומר שעה עד שעה וחצי של דוד ביום מכניסות כ-2.5–3.0mAh. כדי לשמור על עודף אנרגטי, הצריכה הממוצעת של המעגל כולו חייבת לרדת מתחת ל-100µA. בניסויי השטח הראשונים נמדדה ירידת מתח לילית של 11–14mV (צריכה ממוצעת של ~1.0–1.3mA). בידוד של חלקי המעגל אחד אחרי השני הצביע על שני מקורות של זרם מנוחה.\n\nהפתרון לבעיה — נטרול שתי הזליגות:',
         },
         bullets: [
           {
@@ -180,8 +180,8 @@ export const projectCards: Project[] = [
               he: 'פתרון 1 — הסרת נורת ה-Power האדומה ב-ESP32-C3',
             },
             text: {
-              en: 'The SuperMini’s red power LED alone drew 0.64–1.40 mA continuously—15× to 30× more than the rest of the sleeping system. Physically removing it extended standalone battery autonomy (zero charging) from ~24 days to ~267 days.',
-              he: 'נורת ה-Power על לוח ה-SuperMini משכה לבדה 0.64–1.40mA ברציפות — פי 15 עד 30 מכל שאר המערכת במצב שינה. הסרתה הפיזית האריכה את אוטונומיית הסוללה (ללא טעינה כלל) מכ-24 ימים לכ-267 ימים.',
+              en: 'The SuperMini’s red power LED alone drew 0.64–1.40 mA continuously—11×–31× more than the rest of the sleeping system. Physically removing it extended the calculated zero-charge battery runtime from ~23–48 days to ~490–630 days (800 mAh, one transmission per 24 h).',
+              he: 'נורת ה-Power על לוח ה-SuperMini משכה לבדה 0.64–1.40mA ברציפות — פי 11–31 מכל שאר המערכת במצב שינה. הסרתה הפיזית האריכה את זמן הפעולה המחושב של הסוללה (ללא טעינה כלל) מכ-23–48 ימים לכ-490–630 ימים (800mAh, שידור אחד ל-24 שעות).',
             },
           },
           {
@@ -215,8 +215,8 @@ export const projectCards: Project[] = [
           he: 'אתגר 3: יציבות שידור Wi-Fi, מניעת Brownout ואמינות נתונים',
         },
         content: {
-          en: 'Waking from deep sleep into Wi-Fi transmission drives sharp 150–250 mA current pulses that initially triggered brownout resets. Overnight logs also exposed missing early-morning samples (04:00–07:00).\n\nThe solution — combined hardware & firmware hardening:',
-          he: 'במעבר משינה עמוקה לשידור Wi-Fi, צריכת ה-ESP32-C3 קופצת ממיקרו-אמפרים לפולסים חדים של 150–250mA שגרמו בתחילה לאתחולי נפילת מתח (Brownout). בנוסף, מדידות לילה גילו אובדן דגימות בשעות הקרות לפנות בוקר (04:00–07:00).\n\nהפתרון לבעיה — שילוב חומרה וקושחה יחד:',
+          en: 'Waking from deep sleep into Wi-Fi transmission drives sharp 150–250 mA current pulses that initially triggered brownout resets. Overnight logs also exposed missing early-morning samples (04:00–07:00).\n\nThe solution — hardware and firmware changes:',
+          he: 'במעבר משינה עמוקה לשידור Wi-Fi, צריכת ה-ESP32-C3 קופצת ממיקרו-אמפרים לפולסים חדים של 150–250mA שגרמו בתחילה לאתחולי נפילת מתח (Brownout). בנוסף, מדידות לילה גילו אובדן דגימות בשעות הקרות לפנות בוקר (04:00–07:00).\n\nהפתרון לבעיה — שינויים בחומרה ובקושחה:',
         },
         bullets: [
           {
@@ -231,12 +231,12 @@ export const projectCards: Project[] = [
           },
           {
             title: {
-              en: 'Solution 2 — RTC Batching & MQTTS to Self-Hosted ThingsBoard',
-              he: 'פתרון 2 — אגירת RTC ל-48 שעות ושידור מרוכז ל-ThingsBoard',
+              en: 'Solution 2 — RTC Batching & Daily MQTTS Upload to Self-Hosted ThingsBoard',
+              he: 'פתרון 2 — אגירה ב-RTC ושידור מרוכז פעם ב-24 שעות ל-ThingsBoard',
             },
             text: {
-              en: 'Eliminated silent MQTT drops by expanding PubSubClient’s buffer to 8 KB, flushing client.loop(), and disconnecting cleanly before sleep. Waking hourly for <10 ms with Wi-Fi OFF to log NTP-timestamped HourlyRecord structs in RTC_DATA_ATTR—then transmitting every 12 hours to a self-hosted ThingsBoard VM—cuts up to 95% of Wi-Fi energy and prevents data loss during outages.',
-              he: 'נפתרו נפילות שקטות של חבילות MQTT ע"י הגדלת חוצץ PubSubClient ל-8KB, קריאות client.loop() וניתוק יזום לפני שינה. הבקר מתעורר מדי שעה עם רדיו כבוי לפחות מ-10ms לשמירת דגימות ב-RTC_DATA_ATTR עם חותמת זמן NTP, ומשדר מרוכז כל 12 שעות אל שרת ThingsBoard עצמאי בענן — מה שחוסך עד 95% מאנרגיית ה-Wi-Fi ומונע אובדן מידע בניתוקי רשת.',
+              en: 'Eliminated silent MQTT drops by expanding PubSubClient’s buffer to 8 KB, flushing client.loop(), and disconnecting cleanly before sleep. Waking hourly for <10 ms with Wi-Fi OFF to log NTP-timestamped HourlyRecord structs in RTC_DATA_ATTR—then transmitting once every 24 hours to a self-hosted ThingsBoard VM—reduces Wi-Fi sessions from 24 to 1 per day (~96% less Wi-Fi energy) and retains data during network outages.',
+              he: 'נפתרו נפילות שקטות של חבילות MQTT ע"י הגדלת חוצץ PubSubClient ל-8KB, קריאות client.loop() וניתוק יזום לפני שינה. הבקר מתעורר מדי שעה עם רדיו כבוי לפחות מ-10ms לשמירת דגימות ב-RTC_DATA_ATTR עם חותמת זמן NTP, ומשדר מרוכז פעם ב-24 שעות אל שרת ThingsBoard עצמאי בענן — מה שמקטין את מספר חיבורי ה-Wi-Fi מ-24 לאחד ביממה (~96% פחות אנרגיית Wi-Fi) ושומר את הנתונים בזמן ניתוקי רשת.',
             },
           },
         ],
@@ -333,8 +333,8 @@ export const projectCards: Project[] = [
           he: 'מפרט טכני ותוצאות אימות בשטח',
         },
         description: {
-          en: 'Full 24-hour field trials confirmed a net-positive energy balance—1 to 1.5 hours of daily water heater usage covers the entire 24-hour system budget and yields a net battery gain of +2 mV/day or more.',
-          he: 'ניסויי שטח לאורך מחזורי יממה שלמים הוכיחו שהמערכת מתייצבת על מאזן אנרגטי חיובי (Net Positive) — שעה עד שעה וחצי של הפעלת דוד שמש ביום מכסות את צריכת היממה כולה ומייצרות עלייה נטו של מתח הסוללה (+2mV ומעלה ליממה).',
+          en: '24-hour field tests showed a positive net energy balance—1 to 1.5 hours of daily water heater usage covers the entire 24-hour system budget and yields a net battery gain of +2 mV/day or more.',
+          he: 'ניסויי שטח לאורך מחזורי יממה שלמים הראו שהמערכת נמצאת במאזן אנרגטי חיובי (Net Positive) — שעה עד שעה וחצי של הפעלת דוד שמש ביום מכסות את צריכת היממה כולה ומייצרות עלייה נטו של מתח הסוללה (+2mV ומעלה ליממה).',
         },
         rows: [
           {
@@ -354,8 +354,8 @@ export const projectCards: Project[] = [
           {
             label: { en: 'Harvesting & Clamping Stage', he: 'דרגת קצירה וייצוב' },
             value: {
-              en: '4× 1N5817 Schottky bridge, 2× DB107 clamping + 47 µF cap, TI BQ25570 (CJMCU-25570)',
-              he: 'גשר שוטקי 4×1N5817, קטימת 2×DB107 + קבל 47µF, בקר BQ25570',
+              en: '4× 1N5817 Schottky bridge, red LED clamp (~1.9 V) in parallel with 2× DB107, 47 µF cap, TI BQ25570 (CJMCU-25570)',
+              he: 'גשר שוטקי 4×1N5817, קטימת LED אדום (~1.9V) במקביל ל-2×DB107, קבל 47µF, בקר BQ25570',
             },
           },
           {
@@ -382,8 +382,8 @@ export const projectCards: Project[] = [
           {
             label: { en: 'Zero-Charge Autonomy', he: 'עמידות ללא טעינה' },
             value: {
-              en: '~267 days continuous operation on the 800 mAh battery alone',
-              he: 'כ-267 ימי עבודה רצופים על סוללת ה-800mAh כמאגר גישור',
+              en: '~490–630 days (calculated: 800 mAh ÷ 1.26–1.62 mAh/day; sleep 45–60 µA + one daily transmission; excludes self-discharge)',
+              he: 'כ-490–630 ימים (חישוב: 800mAh ÷ 1.26–1.62mAh ליממה; שינה 45–60µA + שידור יומי אחד; ללא פריקה עצמית)',
             },
           },
           {
@@ -413,11 +413,11 @@ export const projectCards: Project[] = [
         features: [
           { en: 'No electrician or panel outlet required (DIN-rail)', he: 'ללא חשמלאי וללא שקע בארון החשמל (פס DIN)' },
           { en: 'SCT-013-000 + BQ25570 phase energy harvesting', he: 'קצירת אנרגיה מפאזה: SCT-013-000 + BQ25570' },
-          { en: '45–60 µA sleep draw (~267 days no-charge runtime)', he: 'צריכת שינה 45–60 µA (~267 ימים ללא טעינה)' },
+          { en: '45–60 µA sleep draw (~490–630 days calculated no-charge runtime)', he: 'צריכת שינה 45–60 µA (~490–630 ימים מחושבים ללא טעינה)' },
           { en: 'Net-positive daily energy balance (+2 mV/day+)', he: 'מאזן אנרגטי יומי חיובי (+2mV ומעלה ליממה)' },
           { en: 'Reads internal optocoupler + HW RC filter', he: 'קריאה מאופטוקופלר פנימי + מסנן RC חומרתי' },
           { en: 'Custom 2-layer EasyEDA PCB with RF Keepout', he: 'PCB דו-שכבתי ייעודי ב-EasyEDA עם RF Keepout' },
-          { en: '48h RTC batching to self-hosted ThingsBoard', he: 'אגירת RTC ל-48 שעות ושידור MQTTS ל-ThingsBoard' },
+          { en: 'Hourly RTC logging, MQTTS upload every 24 h to ThingsBoard', he: 'דגימה שעתית ב-RTC ושידור MQTTS ל-ThingsBoard פעם ב-24 שעות' },
           { en: 'Captive Portal auto-calibration + UART sniffer', he: 'כיול פולס אוטומטי בפורטל + בקר Sniffer לדיבאג' },
         ],
       },
@@ -475,8 +475,8 @@ export const projectCards: Project[] = [
           he: 'ארכיטקטורת הרכזת והקושחה: HAOS, גילוי אוטומטי ו-OTA',
         },
         content: {
-          en: 'A Raspberry Pi running Home Assistant OS (HAOS) serves as the local brain and MQTT broker—firing Jewish Calendar automations around candle-lighting and Havdalah and pushing status notifications directly to the phone. On the edge, all controllers share a unified PlatformIO codebase (common/config.h and common/ota.h) built around two core capabilities:',
-          he: 'המוח המרכזי הוא Raspberry Pi המריץ Home Assistant OS (HAOS) ושרת MQTT מקומי, המפעיל אוטומציות דרך אינטגרציית Jewish Calendar ושולח התראות Push לטלפון. בצד הקצה, כל הבקרים חולקים תשתית PlatformIO משותפת (common/config.h ו-common/ota.h) המבוססת על שני עקרונות:',
+          en: 'A Raspberry Pi running Home Assistant OS (HAOS) serves as the local hub and MQTT broker—firing Jewish Calendar automations around candle-lighting and Havdalah and pushing status notifications directly to the phone. On the edge, all controllers share a unified PlatformIO codebase (common/config.h and common/ota.h) built around two core capabilities:',
+          he: 'הרכזת המרכזית היא Raspberry Pi המריץ Home Assistant OS (HAOS) ושרת MQTT מקומי, המפעיל אוטומציות דרך אינטגרציית Jewish Calendar ושולח התראות Push לטלפון. בצד הקצה, כל הבקרים חולקים תשתית PlatformIO משותפת (common/config.h ו-common/ota.h) המבוססת על שני עקרונות:',
         },
         bullets: [
           {
@@ -532,7 +532,7 @@ export const projectCards: Project[] = [
               he: 'בקר מאוורר תקרה באינפרא-אדום — בפיתוח פעיל (ceiling_fan)',
             },
             description: {
-              en: 'Emulates the ceiling fan’s original infrared remote using an IR transmitter LED on GPIO 3 alongside a VS1838B IR receiver on GPIO 2 in continuous learning mode (IRremote). Incoming remote presses are decoded and printed as ready-to-paste IRCode structs over Serial, exposing 3-speed fan control (off/low/medium/high) and smart Toggle light synchronization to Home Assistant.',
+              en: 'Emulates the ceiling fan’s original infrared remote using an IR transmitter LED on GPIO 3 alongside a VS1838B IR receiver on GPIO 2 in continuous learning mode (IRremote). Incoming remote presses are decoded and printed as ready-to-paste IRCode structs over Serial, exposing 3-speed fan control (off/low/medium/high) and light on/off control (including a toggle button to resync the light state) to Home Assistant.',
               he: 'מחקה את שידורי שלט ה-IR המקורי של מאוורר התקרה באמצעות דיודת שידור IR ב-GPIO 3 ומקלט VS1838B ב-GPIO 2 במצב למידה רציף (IRremote). לחיצות מהשלט המקורי מפוענחות ומודפסות להעתקה ישירה לקוד, וחושפות ל-Home Assistant שליטה ב-3 מהירויות ובמצב התאורה (כולל לחצן היפוך לסנכרון).',
             },
           },
@@ -710,8 +710,8 @@ export const projectCards: Project[] = [
       he: 'מעקב הוצאות אוטומטי מ-Apple Pay',
     },
     description: {
-      en: 'A zero-friction financial tracking system that automatically captures Apple Pay transactions, processes the data, and organizes it into a personalized monthly budget dashboard.',
-      he: 'מערכת מעקב פיננסי ללא חיכוך הלוכדת אוטומטית עסקאות Apple Pay, מעבדת את הנתונים ומארגנת אותם בלוח בקרה חודשי מותאם אישית.',
+      en: 'An expense tracking system that automatically captures Apple Pay transactions, processes the data, and organizes it into a personalized monthly budget dashboard.',
+      he: 'מערכת מעקב הוצאות הלוכדת אוטומטית עסקאות Apple Pay, מעבדת את הנתונים ומארגנת אותם בלוח בקרה חודשי מותאם אישית.',
     },
     tags: ['IOS SHORTCUTS', 'MAKE', 'GOOGLE SHEETS API'],
     icon: Code,
@@ -722,16 +722,16 @@ export const projectCards: Project[] = [
         type: 'text',
         title: { en: 'The Problem', he: 'הבעיה' },
         content: {
-          en: 'Manual expense tracking is tedious and prone to human error. Keeping a budget usually requires saving receipts or manually entering every purchase into an app at the end of the day, which often leads to missing data and abandoned tracking habits.',
-          he: 'מעקב ידני אחר הוצאות הוא מתיש ונוטה לטעויות אנוש. ניהול תקציב דורש לרוב שמירת קבלות או הזנה ידנית של כל רכישה לאפליקציה בסוף היום, מה שמוביל לעיתים קרובות לנתונים חסרים ולזניחת הרגל המעקב.',
+          en: 'Manual expense tracking is time-consuming and prone to human error. Keeping a budget usually requires saving receipts or manually entering every purchase into an app at the end of the day, which often leads to missing data and abandoned tracking habits.',
+          he: 'מעקב ידני אחר הוצאות גוזל זמן ונוטה לטעויות אנוש. ניהול תקציב דורש לרוב שמירת קבלות או הזנה ידנית של כל רכישה לאפליקציה בסוף היום, מה שמוביל לעיתים קרובות לנתונים חסרים ולזניחת הרגל המעקב.',
         },
       },
       {
         type: 'text',
         title: { en: 'The Solution', he: 'הפתרון' },
         content: {
-          en: 'I built a completely seamless automation that runs entirely in the background. Every time a transaction is made using Apple Pay, the system automatically captures the vendor, amount, and date, categorizes the expense, and logs it directly into a tracking sheet.\n\n15 families use the product to track their monthly expenses.',
-          he: 'בניתי אוטומציה חלקה לחלוטין הפועלת באופן שקוף ברקע. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, המערכת לוכדת אוטומטית את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה ישירות בגיליון המעקב.\n\n15 משפחות משתמשות במוצר כדי לעקוב אחרי ההוצאות החודשיות שלהן.',
+          en: 'I built an automation that runs in the background without any user action. Every time a transaction is made using Apple Pay, the system automatically captures the vendor, amount, and date, categorizes the expense, and logs it directly into a tracking sheet.\n\n15 families use the product to track their monthly expenses.',
+          he: 'בניתי אוטומציה הפועלת ברקע ללא צורך בפעולה מצד המשתמש. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, המערכת לוכדת אוטומטית את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה ישירות בגיליון המעקב.\n\n15 משפחות משתמשות במוצר כדי לעקוב אחרי ההוצאות החודשיות שלהן.',
         },
       },
       {
@@ -767,8 +767,8 @@ export const projectCards: Project[] = [
           {
             title: { en: 'Storage & Analytics', he: 'שמירה וניתוח נתונים' },
             description: {
-              en: 'The structured data is pushed via API to a Google Sheet, instantly updating monthly budget graphs and calculation formulas.',
-              he: 'הנתונים המובנים נשלחים באמצעות API אל Google Sheets, ומעדכנים מיידית את גרפי התקציב החודשיים ונוסחאות החישוב.',
+              en: 'The structured data is pushed via API to a Google Sheet, automatically updating the monthly budget graphs and calculation formulas.',
+              he: 'הנתונים המובנים נשלחים באמצעות API אל Google Sheets, ומעדכנים אוטומטית את גרפי התקציב החודשיים ונוסחאות החישוב.',
             },
           },
         ],
@@ -777,9 +777,9 @@ export const projectCards: Project[] = [
         type: 'features',
         title: { en: 'Key Features', he: 'מאפיינים מרכזיים' },
         features: [
-          { en: 'Zero manual data entry', he: 'אפס הזנה ידנית של נתונים' },
+          { en: 'No manual data entry', he: 'ללא הזנה ידנית של נתונים' },
           { en: 'Real-time syncing', he: 'סנכרון בזמן אמת' },
-          { en: 'Smart categorization logic', he: 'לוגיקת סיווג חכמה לקטגוריות' },
+          { en: 'Automatic expense categorization', he: 'סיווג אוטומטי של הוצאות לקטגוריות' },
           { en: 'Regex-based text extraction', he: 'חילוץ טקסט מבוסס Regex' },
           { en: 'Custom budget dashboard', he: 'לוח בקרה מותאם אישית לתקציב' },
           { en: 'Used by 15 families for monthly expense tracking', he: 'בשימוש 15 משפחות למעקב הוצאות חודשי' },
