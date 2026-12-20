@@ -52,8 +52,8 @@ export const siteContent = {
       he: 'סגור תפריט ניווט',
     },
     controlPanel: {
-      en: 'Control Panel',
-      he: 'לוח בקרה',
+      en: 'Portfolio',
+      he: 'תיק עבודות',
     },
     nav: {
       overview: {
@@ -113,8 +113,8 @@ export const siteContent = {
       he: 'סטודנט לתואר ראשון (B.Sc.) בהנדסת חשמל ואלקטרוניקה',
     },
     bio: {
-      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University (GPA 100.0), focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32, Raspberry Pi), energy harvesting, and sensor integration. I am currently seeking a Hardware Engineering student position (Board Design; available 2–3 days a week on-site, geographically flexible) to contribute my practical skills within a dynamic R&D team.',
-      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל (ממוצע 100.0), המתמקד בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסת חומרה (Board Design; זמינות של 2–3 ימים בשבוע באתר, גמיש גיאוגרפית) כדי לתרום מכישוריי במסגרת צוות מו״פ דינמי.',
+      en: 'I am a second-year Electrical and Electronics Engineering undergraduate student at Ariel University (GPA 100.0), focusing on hardware, embedded systems, and IoT. My hands-on experience includes custom PCB design (EasyEDA), microcontroller development (ESP32, Raspberry Pi), energy harvesting, and sensor integration. I am currently seeking a Hardware Engineering student position (Board Design; available 2–3 days a week on-site, geographically flexible).',
+      he: 'אני סטודנט שנה ב׳ לתואר ראשון בהנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל (ממוצע 100.0), המתמקד בחומרה, מערכות משובצות (Embedded) ו-IoT. הניסיון המעשי שלי כולל תכנון מעגלים מודפסים מותאמים אישית (EasyEDA), פיתוח על גבי מיקרו-בקרים (ESP32, Raspberry Pi), קצירת אנרגיה ושילוב חיישנים. בימים אלה אני מחפש משרת סטודנט בהנדסת חומרה (Board Design; זמינות של 2–3 ימים בשבוע באתר, גמיש גיאוגרפית).',
     },
     location: {
       en: 'Israel',
@@ -158,8 +158,8 @@ export const siteContent = {
       he: 'פרויקטים אקדמיים ואישיים',
     },
     heading: {
-      en: 'Demonstrations of Competency',
-      he: 'פרויקטים נבחרים והוכחת יכולת',
+      en: 'Selected Projects',
+      he: 'פרויקטים נבחרים',
     },
   },
   projectDetail: {
@@ -172,8 +172,8 @@ export const siteContent = {
       he: 'הסרטון אינו זמין',
     },
     defaultFeaturesTitle: {
-      en: 'Key Features',
-      he: 'מאפיינים מרכזיים',
+      en: 'Features',
+      he: 'מאפיינים',
     },
     codeSnippetSuffix: {
       en: 'snippet',
@@ -190,12 +190,12 @@ export const siteContent = {
       he: 'קורות חיים / יצירת קשר',
     },
     heading: {
-      en: "Let's build something at the hardware–software boundary",
-      he: 'בואו נבנה יחד משהו על התפר שבין חומרה לתוכנה',
+      en: 'Seeking a Hardware Engineering Student Position',
+      he: 'מחפש משרת סטודנט בהנדסת חומרה',
     },
     bio: {
-      en: "I'm actively seeking a student or junior engineering position. Reach out and I'll respond promptly — I'd be glad to share code, schematics, and project write-ups.",
-      he: 'אני מחפש באופן פעיל משרת סטודנט או תפקיד מהנדס ג\'וניור. מוזמנים ליצור קשר ואחזור אליכם בהקדם — אשמח לשתף קוד, סכמות חשמליות ותיעוד פרויקטים.',
+      en: "I'm seeking a student or junior engineering position. I'd be glad to share code, schematics, and project write-ups.",
+      he: 'אני מחפש משרת סטודנט או תפקיד מהנדס ג\'וניור. אשמח לשתף קוד, סכמות חשמליות ותיעוד פרויקטים.',
     },
     contactItems: [
       {
@@ -230,8 +230,8 @@ export const siteContent = {
       },
     ] satisfies ContactItem[],
     coreSkillsLabel: {
-      en: 'CORE SKILLS',
-      he: 'כישורי ליבה',
+      en: 'SKILLS',
+      he: 'כישורים',
     },
     skills: [
       { en: 'PCB Design', he: 'תכנון מעגלים מודפסים' },

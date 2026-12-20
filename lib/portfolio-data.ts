@@ -48,7 +48,7 @@ export const projectCards: Project[] = [
     id: 'smartec',
     category: 'hardware',
     status: {
-      label: { en: 'Active MVP', he: 'MVP פעיל' },
+      label: { en: 'Prototype in Testing', he: 'אב-טיפוס בבדיקות' },
       tone: 'active',
     },
     label: {
@@ -266,8 +266,8 @@ export const projectCards: Project[] = [
               he: 'תכנון PCB דו-שכבתי ב-EasyEDA ואזור Keepout ל-RF (הגיע והורכב)',
             },
             description: {
-              en: 'Converted the validated prototype into smartMeterPCB in EasyEDA Pro (Through-Hole components for easy assembly inside a DIN-rail housing, with NextPCB Gerbers). Rotated the ESP32-C3 90° so the ceramic antenna sits over a dual-layer copper-free RF Keepout zone, accommodated CJMCU-25570’s mixed 3.50 mm / 2.54 mm pin pitch, and added a manual TX trigger on GPIO 5. The fabricated PCB has arrived and been assembled.',
-              he: 'האב-טיפוס הומר ללוח מודפס ייעודי (smartMeterPCB) ב-EasyEDA Pro ברכיבי Through-Hole נוחים להרכבה בתוך קופסת פס DIN (עם קובצי Gerber ל-NextPCB). בקר ה-ESP32-C3 סובב ב-90° מעל אזור Keepout נקי מנחושת בשתי השכבות, טופלו מרווחי הרגליים השונים של מודול ה-CJMCU-25570 (3.50mm מול 2.54mm), ונוסף כפתור שידור ידני על GPIO 5. הלוח כבר הגיע מייצור והורכב.',
+              en: 'Converted the prototype into smartMeterPCB in EasyEDA Pro (Through-Hole components for assembly inside a DIN-rail housing, with NextPCB Gerbers). Rotated the ESP32-C3 90° so the ceramic antenna sits over a dual-layer copper-free RF Keepout zone, accommodated CJMCU-25570’s mixed 3.50 mm / 2.54 mm pin pitch, and added a manual TX trigger on GPIO 5. The fabricated PCB has arrived and been assembled.',
+              he: 'האב-טיפוס הומר ללוח מודפס (smartMeterPCB) ב-EasyEDA Pro ברכיבי Through-Hole להרכבה בתוך קופסת פס DIN (עם קובצי Gerber ל-NextPCB). בקר ה-ESP32-C3 סובב ב-90° מעל אזור Keepout נקי מנחושת בשתי השכבות, טופלו מרווחי הרגליים השונים של מודול ה-CJMCU-25570 (3.50mm מול 2.54mm), ונוסף כפתור שידור ידני על GPIO 5. הלוח כבר הגיע מייצור והורכב.',
             },
           },
           {
@@ -292,12 +292,12 @@ export const projectCards: Project[] = [
           },
           {
             title: {
-              en: 'Companion UART Diagnostic Sniffer (logger_c3) & Lab Stress Tests',
-              he: 'בקר Sniffer פסיבי לדיבאגינג בשטח ובדיקות מעבדה',
+              en: 'Companion UART Diagnostic Sniffer (logger_c3) & Bench Tests',
+              he: 'בקר Sniffer פסיבי לדיבאגינג ובדיקות שולחן',
             },
             description: {
-              en: 'Built a companion ESP32-C3 logger (80 MHz, Wi-Fi off by default) that passively sniffs UART logs, strips Espressif ROM bootloader noise, persists up to 1.5 MB of wakeup sessions to LittleFS, and exposes a toggleable Wi-Fi web console. Validated with 100-pulse accuracy benchmarks, <80 ms bounce injection, mid-TX network drops, and power-loss Flash tests.',
-              he: 'פותח בקר לוגר משלים (ESP32-C3 ב-80MHz, Wi-Fi כבוי כברירת מחדל) המאזין פסיבית לקו ה-UART, מסנן רעשי Bootloader, שומר עד 1.5MB ב-LittleFS ופותח ממשק Web ב-Wi-Fi בלחיצת כפתור. המערכת אומתה בבדיקות דיוק 100 פולסים, הזרקת רעשים מתחת ל-80ms, ניתוקי רשת באמצע שידור והפסקות מתח בזמן כתיבה ל-Flash.',
+              en: 'Built a companion ESP32-C3 logger (80 MHz, Wi-Fi off by default) that passively sniffs UART logs, strips Espressif ROM bootloader noise, persists up to 1.5 MB of wakeup sessions to LittleFS, and exposes a toggleable Wi-Fi web console. Tested with a 100-pulse accuracy test, <80 ms bounce injection, mid-TX network drops, and power-loss Flash tests.',
+              he: 'פותח בקר לוגר משלים (ESP32-C3 ב-80MHz, Wi-Fi כבוי כברירת מחדל) המאזין פסיבית לקו ה-UART, מסנן רעשי Bootloader, שומר עד 1.5MB ב-LittleFS ופותח ממשק Web ב-Wi-Fi בלחיצת כפתור. המערכת נבדקה בבדיקת דיוק של 100 פולסים, הזרקת רעשים מתחת ל-80ms, ניתוקי רשת באמצע שידור והפסקות מתח בזמן כתיבה ל-Flash.',
             },
           },
         ],
@@ -409,7 +409,7 @@ export const projectCards: Project[] = [
       },
       {
         type: 'features',
-        title: { en: 'Key Features', he: 'מאפיינים מרכזיים' },
+        title: { en: 'Features', he: 'מאפיינים' },
         features: [
           { en: 'No electrician or panel outlet required (DIN-rail)', he: 'ללא חשמלאי וללא שקע בארון החשמל (פס DIN)' },
           { en: 'SCT-013-000 + BQ25570 phase energy harvesting', he: 'קצירת אנרגיה מפאזה: SCT-013-000 + BQ25570' },
@@ -427,7 +427,7 @@ export const projectCards: Project[] = [
     id: 'smart-home',
     category: 'hardware',
     status: {
-      label: { en: 'Live Pilot', he: 'בהרצה' },
+      label: { en: 'In Use at Home', he: 'בשימוש בבית' },
       tone: 'pilot',
     },
     label: {
@@ -435,16 +435,16 @@ export const projectCards: Project[] = [
       he: 'בית חכם · IoT · ESP32',
     },
     title: {
-      en: 'Custom Smart Home System: Raspberry Pi & ESP32',
-      he: 'מערכת בית חכם מותאמת אישית: Raspberry Pi ו-ESP32',
+      en: 'Smart Home System: Raspberry Pi & ESP32',
+      he: 'מערכת בית חכם: Raspberry Pi ו-ESP32',
     },
     description: {
-      en: 'DIY smart-home ecosystem built on a Raspberry Pi (HAOS) hub and ESP32-C3 nodes over MQTT. Retrofits legacy non-IoT appliances—live Shabbat automation for the refrigerator via Jewish Calendar with phone alerts, plus in-progress IR ceiling fan control.',
-      he: 'מערכת בית חכם עצמאית המבוססת על רכזת Raspberry Pi (HAOS) ובקרי ESP32-C3 בתקשורת MQTT. מחברת מכשירי חשמל רגילים לשליטה חכמה, אוטומציית שבת מבוססת Jewish Calendar והתראות לטלפון — כולל מקרר מחובר ושליטת IR למאוורר תקרה בפיתוח.',
+      en: 'Home Assistant setup on a Raspberry Pi (HAOS) with ESP32-C3 nodes over MQTT. Adds control to non-IoT appliances: Shabbat automation for the refrigerator via Jewish Calendar with phone alerts, plus in-progress IR ceiling fan control.',
+      he: 'מערכת Home Assistant על Raspberry Pi (HAOS) עם בקרי ESP32-C3 בתקשורת MQTT. מוסיפה שליטה למכשירי חשמל רגילים: אוטומציית שבת למקרר מבוססת Jewish Calendar עם התראות לטלפון, ושליטת IR למאוורר תקרה בפיתוח.',
     },
     pageDescription: {
-      en: 'A custom smart-home platform centered around a Raspberry Pi running Home Assistant OS (HAOS) and compact ESP32-C3 controllers. It brings unified control, mobile notifications, and automated Jewish Calendar Shabbat scheduling to everyday appliances that lack built-in IoT support.',
-      he: 'מערכת בית חכם מותאמת אישית שבמרכזה רכזת Raspberry Pi עם Home Assistant OS (HAOS) ובקרי ESP32-C3 זעירים. הפרויקט מחבר מכשירי חשמל ביתיים שאינם תומכים ב-IoT מהמפעל לשליטה מרוכזת, התראות לטלפון ואוטומציית מצב שבת אוטומטית.',
+      en: 'A Home Assistant setup on a Raspberry Pi running Home Assistant OS (HAOS), with ESP32-C3 controllers. It adds control, mobile notifications, and automated Jewish Calendar Shabbat scheduling to appliances that lack built-in IoT support.',
+      he: 'מערכת Home Assistant על Raspberry Pi עם Home Assistant OS (HAOS) ובקרי ESP32-C3. הפרויקט מוסיף שליטה, התראות לטלפון ואוטומציית מצב שבת למכשירי חשמל ביתיים שאינם תומכים ב-IoT מהמפעל.',
     },
     tags: [
       'RASPBERRY PI (HAOS)',
@@ -464,8 +464,8 @@ export const projectCards: Project[] = [
           he: 'הצורך: הפיכת מכשירי חשמל רגילים לחכמים ואוטומציית שבת',
         },
         content: {
-          en: 'Most standard household appliances—refrigerators, water dispensers, ceiling fans, and washing machines—ship without native IoT connectivity or automated Shabbat-mode scheduling. Replacing working appliances with smart models is expensive and unnecessary.\n\nThe goal of this project is to retrofit existing non-IoT appliances with tiny, low-cost ESP32-C3 controllers managed from a single local hub on a Raspberry Pi, enabling automated Jewish Calendar Shabbat transitions, remote control, and mobile alerts without changing how the appliances work day-to-day.',
-          he: 'רוב מכשירי החשמל הביתיים — מקררים, ברי מים, מאווררי תקרה ומכונות כביסה — מגיעים מהמפעל ללא תמיכה ב-IoT או באוטומציית מצב שבת, והחלפת מכשירים תקינים בדגמים חכמים יקרה ומיותרת.\n\nמטרת הפרויקט היא לחבר את המכשירים הקיימים באמצעות בקרי ESP32-C3 זעירים וזולים המנוהלים מרכזת ביתית מקומית על גבי Raspberry Pi — כדי לאפשר מעבר אוטומטי למצב שבת לפי לוח השנה העברי, שליטה מרחוק והתראות לטלפון.',
+          en: 'Most standard household appliances—refrigerators, water dispensers, ceiling fans, and washing machines—ship without native IoT connectivity or automated Shabbat-mode scheduling. Replacing working appliances with smart models is expensive and unnecessary.\n\nThe goal of this project is to retrofit existing non-IoT appliances with low-cost ESP32-C3 controllers managed from a Raspberry Pi hub, enabling automated Jewish Calendar Shabbat transitions, remote control, and mobile alerts without replacing the appliances.',
+          he: 'רוב מכשירי החשמל הביתיים — מקררים, ברי מים, מאווררי תקרה ומכונות כביסה — מגיעים מהמפעל ללא תמיכה ב-IoT או באוטומציית מצב שבת, והחלפת מכשירים תקינים בדגמים חכמים יקרה ומיותרת.\n\nמטרת הפרויקט היא לחבר את המכשירים הקיימים באמצעות בקרי ESP32-C3 זולים המנוהלים מרכזת Raspberry Pi — כדי לאפשר מעבר אוטומטי למצב שבת לפי לוח השנה העברי, שליטה מרחוק והתראות לטלפון.',
         },
       },
       {
@@ -475,8 +475,8 @@ export const projectCards: Project[] = [
           he: 'ארכיטקטורת הרכזת והקושחה: HAOS, גילוי אוטומטי ו-OTA',
         },
         content: {
-          en: 'A Raspberry Pi running Home Assistant OS (HAOS) serves as the local brain and MQTT broker—firing Jewish Calendar automations around candle-lighting and Havdalah and pushing status notifications directly to the phone. On the edge, all controllers share a unified PlatformIO codebase (common/config.h and common/ota.h) built around two core capabilities:',
-          he: 'המוח המרכזי הוא Raspberry Pi המריץ Home Assistant OS (HAOS) ושרת MQTT מקומי, המפעיל אוטומציות דרך אינטגרציית Jewish Calendar ושולח התראות Push לטלפון. בצד הקצה, כל הבקרים חולקים תשתית PlatformIO משותפת (common/config.h ו-common/ota.h) המבוססת על שני עקרונות:',
+          en: 'A Raspberry Pi runs Home Assistant OS (HAOS) and the MQTT broker, firing Jewish Calendar automations around candle-lighting and Havdalah and pushing status notifications to the phone. The controllers share a PlatformIO codebase (common/config.h and common/ota.h) with two main capabilities:',
+          he: 'ה-Raspberry Pi מריץ Home Assistant OS (HAOS) ואת שרת ה-MQTT, מפעיל אוטומציות דרך אינטגרציית Jewish Calendar ושולח התראות Push לטלפון. הבקרים חולקים קוד PlatformIO משותף (common/config.h ו-common/ota.h) עם שתי יכולות עיקריות:',
         },
         bullets: [
           {
@@ -504,8 +504,8 @@ export const projectCards: Project[] = [
       {
         type: 'video',
         title: {
-          en: 'Live Demo: Refrigerator Shabbat Mode Control',
-          he: 'הדגמה חיה: שליטה במצב שבת במקרר',
+          en: 'Demo: Refrigerator Shabbat Mode Control',
+          he: 'הדגמה: שליטה במצב שבת במקרר',
         },
         url: getMediaUrl('/clips/smart-home/demo.mp4'),
       },
@@ -518,12 +518,12 @@ export const projectCards: Project[] = [
         steps: [
           {
             title: {
-              en: 'Refrigerator Shabbat Controller — Live & Connected (kitchen_controller)',
-              he: 'בקר מקרר למצב שבת — מחובר ופועל (kitchen_controller)',
+              en: 'Refrigerator Shabbat Controller — In Use (kitchen_controller)',
+              he: 'בקר מקרר למצב שבת — בשימוש (kitchen_controller)',
             },
             description: {
-              en: 'Connected in series to the refrigerator’s door-switch circuit through a galvanically isolated optocoupler on GPIO 5 (HIGH conducts on weekdays; LOW disconnects the circuit for Shabbat so opening the door does not trigger lights/electronics). The unified firmware also integrates non-blocking 5.5 s parallel button-press logic (GPIO 4) for a water dispenser synced on the shared smartHome/shabbat/set channel.',
-              he: 'מחובר בטור למעגל מפסק הדלת של המקרר דרך אופטוקופלר לבידוד גלווני על GPIO 5 (מוציא HIGH ביום חול ומנתק את המעגל ב-LOW במצב שבת כדי שפתיחת הדלת לא תפעיל נורה/חיווי). הקושחה המאוחדת כוללת גם שליטה לבר מים (לחיצה מקבילית לא-חוסמת של 5.5 שניות ב-GPIO 4) המסונכרנת בערוץ שבת משותף.',
+              en: 'Connected in series to the refrigerator’s door-switch circuit through a galvanically isolated optocoupler on GPIO 5 (HIGH conducts on weekdays; LOW disconnects the circuit for Shabbat so opening the door does not trigger lights/electronics). The firmware also integrates non-blocking 5.5 s parallel button-press logic (GPIO 4) for a water dispenser synced on the shared smartHome/shabbat/set channel.',
+              he: 'מחובר בטור למעגל מפסק הדלת של המקרר דרך אופטוקופלר לבידוד גלווני על GPIO 5 (מוציא HIGH ביום חול ומנתק את המעגל ב-LOW במצב שבת כדי שפתיחת הדלת לא תפעיל נורה/חיווי). הקושחה כוללת גם שליטה לבר מים (לחיצה מקבילית לא-חוסמת של 5.5 שניות ב-GPIO 4) המסונכרנת בערוץ שבת משותף.',
             },
           },
           {
@@ -580,7 +580,7 @@ export const projectCards: Project[] = [
             },
           },
           {
-            label: { en: 'Live Connected Device', he: 'מכשיר מחובר ופועל' },
+            label: { en: 'Connected Device', he: 'מכשיר מחובר' },
             value: {
               en: 'Refrigerator Shabbat controller via isolated optocoupler (GPIO 5) synced with HAOS',
               he: 'בקר מקרר למצב שבת דרך אופטוקופלר מבודד (GPIO 5) מסונכרן מול HAOS',
@@ -611,15 +611,15 @@ export const projectCards: Project[] = [
       },
       {
         type: 'features',
-        title: { en: 'Key Features', he: 'מאפיינים מרכזיים' },
+        title: { en: 'Features', he: 'מאפיינים' },
         features: [
           { en: 'Raspberry Pi HAOS hub with local MQTT', he: 'רכזת Raspberry Pi עם HAOS ו־MQTT מקומי' },
           { en: 'Jewish Calendar Shabbat automations + alerts', he: 'אוטומציות Jewish Calendar והתראות לטלפון' },
-          { en: 'Live optocoupler-isolated fridge controller', he: 'בקר מקרר פעיל ומבודד באופטוקופלר' },
+          { en: 'Optocoupler-isolated fridge controller', he: 'בקר מקרר מבודד באופטוקופלר' },
           { en: 'Ceiling fan IR remote cloning (in progress)', he: 'חיקוי שלט IR למאוורר תקרה (בפיתוח)' },
           { en: 'MQTT Auto-Discovery & LWT device status', he: 'גילוי ישויות אוטומטי ב-HA וניטור זמינות LWT' },
           { en: 'Wireless ArduinoOTA firmware updates', he: 'עדכוני קושחה אלחוטיים (ArduinoOTA)' },
-          { en: 'Unified multi-node PlatformIO codebase', he: 'קוד בסיס אחיד ורב-סביבתי ב-PlatformIO' },
+          { en: 'Shared multi-node PlatformIO codebase', he: 'קוד PlatformIO משותף ורב-סביבתי' },
         ],
       },
     ],
@@ -683,7 +683,7 @@ export const projectCards: Project[] = [
       },
       {
         type: 'features',
-        title: { en: 'Key Features', he: 'מאפיינים מרכזיים' },
+        title: { en: 'Features', he: 'מאפיינים' },
         features: [
           { en: 'ALU Design', he: 'תכנון ALU' },
           { en: 'Memory Hierarchy', he: 'היררכיית זיכרון' },
@@ -698,7 +698,7 @@ export const projectCards: Project[] = [
     id: 'apple-pay-tracker',
     category: 'software',
     status: {
-      label: { en: 'Active Product', he: 'מוצר פעיל' },
+      label: { en: 'In Use', he: 'בשימוש' },
       tone: 'active',
     },
     label: {
@@ -710,8 +710,8 @@ export const projectCards: Project[] = [
       he: 'מעקב הוצאות אוטומטי מ-Apple Pay',
     },
     description: {
-      en: 'A zero-friction financial tracking system that automatically captures Apple Pay transactions, processes the data, and organizes it into a personalized monthly budget dashboard.',
-      he: 'מערכת מעקב פיננסי ללא חיכוך הלוכדת אוטומטית עסקאות Apple Pay, מעבדת את הנתונים ומארגנת אותם בלוח בקרה חודשי מותאם אישית.',
+      en: 'An automation that logs Apple Pay transactions to Google Sheets and organizes them into a monthly summary.',
+      he: 'אוטומציה המתעדת עסקאות Apple Pay ב-Google Sheets ומארגנת אותן בסיכום חודשי.',
     },
     tags: ['IOS SHORTCUTS', 'MAKE', 'GOOGLE SHEETS API'],
     icon: Code,
@@ -730,8 +730,8 @@ export const projectCards: Project[] = [
         type: 'text',
         title: { en: 'The Solution', he: 'הפתרון' },
         content: {
-          en: 'I built a completely seamless automation that runs entirely in the background. Every time a transaction is made using Apple Pay, the system automatically captures the vendor, amount, and date, categorizes the expense, and logs it directly into a tracking sheet.\n\n15 families use the product to track their monthly expenses.',
-          he: 'בניתי אוטומציה חלקה לחלוטין הפועלת באופן שקוף ברקע. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, המערכת לוכדת אוטומטית את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה ישירות בגיליון המעקב.\n\n15 משפחות משתמשות במוצר כדי לעקוב אחרי ההוצאות החודשיות שלהן.',
+          en: 'I built an automation using iOS Shortcuts, Make and Google Sheets. Every time a transaction is made using Apple Pay, it captures the vendor, amount, and date, categorizes the expense, and logs it into a tracking sheet.\n\n15 families use this automation to track their monthly expenses.',
+          he: 'בניתי אוטומציה באמצעות iOS Shortcuts, Make ו-Google Sheets. בכל פעם שמתבצעת עסקה באמצעות Apple Pay, היא לוכדת את שם בית העסק, הסכום והתאריך, מסווגת את ההוצאה ומתעדת אותה בגיליון המעקב.\n\n15 משפחות משתמשות באוטומציה כדי לעקוב אחרי ההוצאות החודשיות שלהן.',
         },
       },
       {
@@ -767,21 +767,21 @@ export const projectCards: Project[] = [
           {
             title: { en: 'Storage & Analytics', he: 'שמירה וניתוח נתונים' },
             description: {
-              en: 'The structured data is pushed via API to a Google Sheet, instantly updating monthly budget graphs and calculation formulas.',
-              he: 'הנתונים המובנים נשלחים באמצעות API אל Google Sheets, ומעדכנים מיידית את גרפי התקציב החודשיים ונוסחאות החישוב.',
+              en: 'The structured data is pushed via API to a Google Sheet, updating the monthly summary and calculation formulas.',
+              he: 'הנתונים המובנים נשלחים באמצעות API אל Google Sheets ומעדכנים את הסיכום החודשי ונוסחאות החישוב.',
             },
           },
         ],
       },
       {
         type: 'features',
-        title: { en: 'Key Features', he: 'מאפיינים מרכזיים' },
+        title: { en: 'Features', he: 'מאפיינים' },
         features: [
-          { en: 'Zero manual data entry', he: 'אפס הזנה ידנית של נתונים' },
-          { en: 'Real-time syncing', he: 'סנכרון בזמן אמת' },
-          { en: 'Smart categorization logic', he: 'לוגיקת סיווג חכמה לקטגוריות' },
+          { en: 'No manual entry for Apple Pay purchases', he: 'ללא הזנה ידנית לרכישות Apple Pay' },
+          { en: 'Automatic logging', he: 'תיעוד אוטומטי' },
+          { en: 'Category rules', he: 'כללי סיווג לקטגוריות' },
           { en: 'Regex-based text extraction', he: 'חילוץ טקסט מבוסס Regex' },
-          { en: 'Custom budget dashboard', he: 'לוח בקרה מותאם אישית לתקציב' },
+          { en: 'Monthly summary in Google Sheets', he: 'סיכום חודשי ב-Google Sheets' },
           { en: 'Used by 15 families for monthly expense tracking', he: 'בשימוש 15 משפחות למעקב הוצאות חודשי' },
         ],
       },
@@ -807,8 +807,8 @@ export const projectCards: Project[] = [
       he: 'התנסות לימודית בלוגיקה ספרתית ובהתעסקות ישירה עם חומרה — לא מוצר שלם, אלא בנייה על מטריצה עם שערים לוגיים ודלגלגי D לצורך תרגול טבלאות מצבים, משוואות עירור וחיווט פיזי.',
     },
     pageDescription: {
-      en: 'This is not a full or real-world product, but a hands-on learning exercise built to practice digital logic and gain experience working directly with hardware. On a breadboard, I wired a simple code-lock circuit from discrete logic gate ICs and D Flip-Flops to see state tables and excitation equations come alive physically, using an Arduino only as a 5V power supply and a basic clock pulse trigger.',
-      he: 'זהו אינו פרויקט יישומי או מוצר שלם, אלא התנסות לימודית שנועדה לתרגל לוגיקה ספרתית ולרכוש ניסיון בהתעסקות ישירה עם חומרה. על גבי מטריצה (Breadboard) נבנה מעגל פשוט של מנעול קוד בעזרת שערים לוגיים ודלגלגי D, כדי לחוות בפועל איך טבלאות מצבים ומשוואות עירור עובדות בחיווט פיזי — כשה-Arduino משמש רק כספק מתח 5V וכמחולל שעון בסיסי.',
+      en: 'This is not a full or real-world product, but a hands-on learning exercise built to practice digital logic and gain experience working directly with hardware. On a breadboard, I wired a simple code-lock circuit from discrete logic gate ICs and D Flip-Flops to test state tables and excitation equations in a physical circuit, using an Arduino only as a 5V power supply and a basic clock pulse trigger.',
+      he: 'זהו אינו פרויקט יישומי או מוצר שלם, אלא התנסות לימודית שנועדה לתרגל לוגיקה ספרתית ולרכוש ניסיון בהתעסקות ישירה עם חומרה. על גבי מטריצה (Breadboard) נבנה מעגל פשוט של מנעול קוד בעזרת שערים לוגיים ודלגלגי D, כדי לבדוק בפועל איך טבלאות מצבים ומשוואות עירור עובדות בחיווט פיזי — כשה-Arduino משמש רק כספק מתח 5V וכמחולל שעון בסיסי.',
     },
     tags: [{ en: 'DIGITAL LOGIC', he: 'לוגיקה ספרתית' }, 'FSM', 'BREADBOARD', 'ARDUINO'],
     icon: Lock,
@@ -819,8 +819,8 @@ export const projectCards: Project[] = [
         type: 'text',
         title: { en: 'The Objective: Experimentation & Learning', he: 'מטרת ההתנסות והלמידה' },
         content: {
-          en: 'The sole purpose of this build was learning digital logic and gaining hands-on experience working with physical hardware—not creating a finished or practical device. Starting from theory on paper (state tables and excitation equations for a synchronous Finite State Machine), I wanted to experience wiring a real circuit on a breadboard from scratch using discrete logic gates and D Flip-Flops, troubleshooting physical connections and signal timing instead of implementing the logic in software.',
-          he: 'מטרת הפרויקט הייתה התנסות בלוגיקה ספרתית ורכישת ניסיון בהתעסקות פיזית עם חומרה — ולא בניית מוצר שלם או יישומי. רציתי לקחת את התיאוריה מהמחברת (טבלאות מצבים ומשוואות עירור של מכונת מצבים סינכרונית) ולהתנסות בחיווט מעגל אמיתי על מטריצה מאפס עם רכיבי שערים לוגיים ודלגלגי D, כולל התמודדות עם מגעים, חוטים ותזמון במקום לממש את הלוגיקה בקוד.',
+          en: 'The purpose of this build was learning digital logic and gaining hands-on experience with physical hardware, not creating a finished device. Starting from theory on paper (state tables and excitation equations for a synchronous Finite State Machine), I wired a circuit on a breadboard using discrete logic gates and D Flip-Flops, troubleshooting physical connections and signal timing instead of implementing the logic in software.',
+          he: 'מטרת הפרויקט הייתה התנסות בלוגיקה ספרתית ורכישת ניסיון בהתעסקות פיזית עם חומרה — ולא בניית מוצר שלם או יישומי. רציתי לקחת את התיאוריה מהמחברת (טבלאות מצבים ומשוואות עירור של מכונת מצבים סינכרונית) ולהתנסות בחיווט מעגל על מטריצה עם רכיבי שערים לוגיים ודלגלגי D, כולל התמודדות עם מגעים, חוטים ותזמון במקום לממש את הלוגיקה בקוד.',
         },
       },
       {
