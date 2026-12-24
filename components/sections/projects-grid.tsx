@@ -16,14 +16,17 @@ export function ProjectsGrid() {
 
   return (
     <section>
-      <p className="font-mono text-xs font-medium uppercase ltr:tracking-[0.2em] rtl:tracking-normal text-slate-400">
+      <p className="font-mono text-[11px] sm:text-xs font-medium uppercase ltr:tracking-[0.2em] rtl:tracking-normal text-slate-400">
         {t(siteContent.projectsGrid.eyebrow)}
       </p>
-      <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      <h2 className="mt-1.5 sm:mt-3 text-balance text-2xl font-bold tracking-tight text-white sm:text-4xl">
         {t(siteContent.projectsGrid.heading)}
       </h2>
+      <p className="mt-2 sm:mt-4 max-w-3xl text-pretty text-[13px] sm:text-base leading-relaxed text-slate-300">
+        {t(siteContent.projectsGrid.intro)}
+      </p>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-5 sm:mt-9 lg:mt-10 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
         {projectCards.map((project, i) => {
           const Icon = project.icon
           const title = t(project.title)

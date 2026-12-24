@@ -78,7 +78,7 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
           </span>
         </header>
 
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-10 sm:py-14 lg:px-14 lg:py-16 max-w-7xl mx-auto w-full">
+        <main className="min-w-0 flex-1 px-4 pt-5 pb-8 sm:px-10 sm:py-14 lg:px-14 lg:py-16 max-w-7xl mx-auto w-full">
           {children}
         </main>
       </div>

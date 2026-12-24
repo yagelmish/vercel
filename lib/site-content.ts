@@ -161,11 +161,19 @@ export const siteContent = {
       en: 'Selected Projects',
       he: 'פרויקטים נבחרים',
     },
+    intro: {
+      en: "I'm Yagel — a second-year Electrical & Electronics Engineering student at Ariel University focusing on hardware, embedded systems, PCB design, and IoT, currently seeking a student position. Explore my hands-on projects below:",
+      he: 'אני יגל — סטודנט שנה ב׳ להנדסת חשמל ואלקטרוניקה באוניברסיטת אריאל, המתמקד בחומרה, מערכות משובצות (Embedded), תכנון PCB ו-IoT ומחפש משרת סטודנט. מוזמנים להתרשם מהפרויקטים שבניתי:',
+    },
   },
   projectDetail: {
     backToIndex: {
       en: 'Return_To_Index',
       he: 'חזרה לאינדקס',
+    },
+    viewSourceOnGithub: {
+      en: 'View Source on GitHub',
+      he: 'צפייה בקוד המקור ב-GitHub',
     },
     videoUnavailable: {
       en: 'Video Unavailable',
@@ -252,6 +260,6 @@ export const siteContent = {
       he: 'הורדת קורות חיים (PDF)',
     },
     resumeUrl: '/resume.pdf' as LocalizableText,
-    resumeFileName: 'Yagel_Mishalov_Resume.pdf' as LocalizableText,
+    resumeFileName: 'Yagel_Mishalov_CV_and_Grade_Sheet.pdf' as LocalizableText,
   },
 } as const

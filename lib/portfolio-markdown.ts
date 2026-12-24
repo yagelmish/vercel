@@ -12,6 +12,7 @@ const labels: Record<
     technologies: string
     htmlUrl: string
     markdownUrl: string
+    githubRepo: string
     heroImage: string
     status: string
     location: string
@@ -34,6 +35,7 @@ const labels: Record<
     technologies: 'Technologies',
     htmlUrl: 'HTML URL',
     markdownUrl: 'Markdown URL',
+    githubRepo: 'GitHub Repository',
     heroImage: 'Hero Image',
     status: 'Status',
     location: 'Location',
@@ -55,6 +57,7 @@ const labels: Record<
     technologies: 'טכנולוגיות',
     htmlUrl: 'קישור HTML',
     markdownUrl: 'קישור Markdown',
+    githubRepo: 'מאגר GitHub',
     heroImage: 'תמונה ראשית',
     status: 'סטטוס',
     location: 'מיקום',
@@ -172,6 +175,7 @@ function renderProjectDetailBody(project: Project, locale: Locale): string {
     `- **${l.technologies}**: ${tags}`,
     `- **${l.htmlUrl}**: ${getAbsoluteUrl(`/projects/${project.id}`)}`,
     `- **${l.markdownUrl}**: ${getAbsoluteUrl(`/projects/${project.id}.md`)}`,
+    ...(project.githubUrl ? [`- **${l.githubRepo}**: ${project.githubUrl}`] : []),
   ]
 
   if (project.image) {
@@ -206,7 +210,8 @@ export function generateLlmsTxt(locale: Locale = 'en'): string {
     const status = resolveText(project.status.label, locale)
     const description = resolveText(project.description, locale)
     const tags = project.tags.map((tag) => resolveText(tag, locale)).join(', ')
-    return `- [${title}](${getAbsoluteUrl(`/projects/${project.id}.md`)}) ([HTML](${getAbsoluteUrl(`/projects/${project.id}`)})): ${description} [${l.status}: ${status}; ${l.tags}: ${tags}]`
+    const ghLink = project.githubUrl ? ` ([GitHub](${project.githubUrl}))` : ''
+    return `- [${title}](${getAbsoluteUrl(`/projects/${project.id}.md`)}) ([HTML](${getAbsoluteUrl(`/projects/${project.id}`)}))${ghLink}: ${description} [${l.status}: ${status}; ${l.tags}: ${tags}]`
   })
 
   const altLangLine =
@@ -334,6 +339,7 @@ export function generateProjectsIndexMarkdown(locale: Locale = 'en'): string {
       `- **${l.tags}**: ${tags}`,
       `- **${l.markdownUrl}**: ${getAbsoluteUrl(`/projects/${project.id}.md${langSuffix}`)}`,
       `- **${l.htmlUrl}**: ${getAbsoluteUrl(`/projects/${project.id}`)}`,
+      ...(project.githubUrl ? [`- **${l.githubRepo}**: ${project.githubUrl}`] : []),
       '',
       description,
     ].join('\n')

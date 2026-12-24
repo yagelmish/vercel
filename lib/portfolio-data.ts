@@ -39,6 +39,7 @@ export interface Project {
   glyph: string;
   image?: string;
   heroFit?: ProjectHeroFit;
+  githubUrl?: string;
   contentBlocks: ContentBlock[];
 }
 
@@ -78,6 +79,7 @@ export const projectCards: Project[] = [
     glyph: 'SCT-013 · BQ25570 · ESP32-C3',
     image: getMediaUrl('/images/smart-meter/product.png'),
     heroFit: 'contain',
+    githubUrl: 'https://github.com/yagelmish/smartEC',
     contentBlocks: [
       {
         type: 'text',
@@ -456,6 +458,7 @@ export const projectCards: Project[] = [
     icon: Home,
     glyph: 'HAOS · ESP32-C3 · MQTT',
     image: getMediaUrl('/images/smart-home/hero.png'),
+    githubUrl: 'https://github.com/yagelmish/smartHome',
     contentBlocks: [
       {
         type: 'text',
