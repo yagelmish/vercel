@@ -228,7 +228,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:border-[#00f0ff]/50 hover:bg-[#00f0ff]/10 hover:text-[#00f0ff] hover:shadow-[0_0_20px_rgba(0,240,255,0.18)]"
+              className="inline-flex items-center gap-2.5 rounded-lg border border-[#00f0ff]/30 bg-[#16263b] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-all hover:border-[#00f0ff]/60 hover:bg-[#0f3142] hover:text-[#00f0ff] hover:shadow-[0_0_20px_rgba(0,240,255,0.22)]"
             >
               <GitHubIcon className="size-4 shrink-0" />
               <span>{t(siteContent.projectDetail.viewSourceOnGithub)}</span>
