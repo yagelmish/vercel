@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, Play, Code as CodeIcon } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Cpu, Play, Code as CodeIcon } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { ProjectStatusBadge } from '@/components/project-status-badge'
 import { getStableTextKey } from '@/lib/i18n'
@@ -222,18 +222,32 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         <p className="mb-6 text-base sm:text-lg leading-relaxed text-slate-300 max-w-3xl break-words">
           {t(project.pageDescription || project.description)}
         </p>
-        {project.githubUrl && (
-          <div className="mb-6">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-lg border border-[#00f0ff]/30 bg-[#16263b] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-all hover:border-[#00f0ff]/60 hover:bg-[#0f3142] hover:text-[#00f0ff] hover:shadow-[0_0_20px_rgba(0,240,255,0.22)]"
-            >
-              <GitHubIcon className="size-4 shrink-0" />
-              <span>{t(siteContent.projectDetail.viewSourceOnGithub)}</span>
-              <ArrowUpRight className="size-3.5 shrink-0 opacity-70 rtl:-scale-x-100" />
-            </a>
+        {(project.githubUrl || project.hardwareUrl) && (
+          <div className="mb-6 flex flex-wrap items-center gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-[#00f0ff]/30 bg-[#16263b] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-all hover:border-[#00f0ff]/60 hover:bg-[#0f3142] hover:text-[#00f0ff] hover:shadow-[0_0_20px_rgba(0,240,255,0.22)]"
+              >
+                <GitHubIcon className="size-4 shrink-0" />
+                <span>{t(siteContent.projectDetail.viewSourceOnGithub)}</span>
+                <ArrowUpRight className="size-3.5 shrink-0 opacity-70 rtl:-scale-x-100" />
+              </a>
+            )}
+            {project.hardwareUrl && (
+              <a
+                href={project.hardwareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-[#00f0ff]/30 bg-[#16263b] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-all hover:border-[#00f0ff]/60 hover:bg-[#0f3142] hover:text-[#00f0ff] hover:shadow-[0_0_20px_rgba(0,240,255,0.22)]"
+              >
+                <Cpu className="size-4 shrink-0 text-[#00f0ff]" />
+                <span>{t(siteContent.projectDetail.viewHardwareOnGithub)}</span>
+                <ArrowUpRight className="size-3.5 shrink-0 opacity-70 rtl:-scale-x-100" />
+              </a>
+            )}
           </div>
         )}
         <div className="flex flex-wrap gap-2.5 sm:gap-3">

@@ -175,6 +175,10 @@ export const siteContent = {
       en: 'View Source on GitHub',
       he: 'צפייה בקוד המקור ב-GitHub',
     },
+    viewHardwareOnGithub: {
+      en: 'Hardware & PCB Files',
+      he: 'צפייה בקבצי החומרה וה-PCB',
+    },
     videoUnavailable: {
       en: 'Video Unavailable',
       he: 'הסרטון אינו זמין',

@@ -40,6 +40,7 @@ export interface Project {
   image?: string;
   heroFit?: ProjectHeroFit;
   githubUrl?: string;
+  hardwareUrl?: string;
   contentBlocks: ContentBlock[];
 }
 
@@ -80,6 +81,7 @@ export const projectCards: Project[] = [
     image: getMediaUrl('/images/smart-meter/product.png'),
     heroFit: 'contain',
     githubUrl: 'https://github.com/yagelmish/smartEC',
+    hardwareUrl: 'https://github.com/yagelmish/smartEC/tree/main/hardware/v1.0',
     contentBlocks: [
       {
         type: 'text',

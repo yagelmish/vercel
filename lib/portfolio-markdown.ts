@@ -13,6 +13,7 @@ const labels: Record<
     htmlUrl: string
     markdownUrl: string
     githubRepo: string
+    hardwareFiles: string
     heroImage: string
     status: string
     location: string
@@ -36,6 +37,7 @@ const labels: Record<
     htmlUrl: 'HTML URL',
     markdownUrl: 'Markdown URL',
     githubRepo: 'GitHub Repository',
+    hardwareFiles: 'Hardware & PCB Files',
     heroImage: 'Hero Image',
     status: 'Status',
     location: 'Location',
@@ -58,6 +60,7 @@ const labels: Record<
     htmlUrl: 'קישור HTML',
     markdownUrl: 'קישור Markdown',
     githubRepo: 'מאגר GitHub',
+    hardwareFiles: 'קבצי חומרה ו-PCB',
     heroImage: 'תמונה ראשית',
     status: 'סטטוס',
     location: 'מיקום',
@@ -176,6 +179,7 @@ function renderProjectDetailBody(project: Project, locale: Locale): string {
     `- **${l.htmlUrl}**: ${getAbsoluteUrl(`/projects/${project.id}`)}`,
     `- **${l.markdownUrl}**: ${getAbsoluteUrl(`/projects/${project.id}.md`)}`,
     ...(project.githubUrl ? [`- **${l.githubRepo}**: ${project.githubUrl}`] : []),
+    ...(project.hardwareUrl ? [`- **${l.hardwareFiles}**: ${project.hardwareUrl}`] : []),
   ]
 
   if (project.image) {
@@ -340,6 +344,7 @@ export function generateProjectsIndexMarkdown(locale: Locale = 'en'): string {
       `- **${l.markdownUrl}**: ${getAbsoluteUrl(`/projects/${project.id}.md${langSuffix}`)}`,
       `- **${l.htmlUrl}**: ${getAbsoluteUrl(`/projects/${project.id}`)}`,
       ...(project.githubUrl ? [`- **${l.githubRepo}**: ${project.githubUrl}`] : []),
+      ...(project.hardwareUrl ? [`- **${l.hardwareFiles}**: ${project.hardwareUrl}`] : []),
       '',
       description,
     ].join('\n')
