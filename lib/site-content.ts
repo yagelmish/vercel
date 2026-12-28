@@ -89,7 +89,7 @@ export const siteContent = {
     },
     availability: {
       en: 'Available for Opportunities',
-      he: 'זמין להרפתקאות חדשות',
+      he: 'פתוח להזדמנויות חדשות',
     },
     languageSwitch: {
       switchToLabel: {
